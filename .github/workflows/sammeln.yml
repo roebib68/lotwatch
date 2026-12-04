@@ -20,10 +20,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
       - name: Sammeln (letzte 14 Tage, nur Neues wird angehängt)
         run: python3 -X utf8 sammler.py --tage 14
+      - name: Marktlage (EU Agri-food Data Portal)
+        run: python3 -X utf8 markt.py || echo "Marktlage fehlgeschlagen, alte Datei bleibt"
       - name: Speichern
         run: |
           git config user.name  "lotwatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add daten/meldungen.csv daten/lauf-protokoll.csv
+          git add daten/meldungen.csv daten/lauf-protokoll.csv daten/markt.csv
           git diff --cached --quiet || git commit -m "Meldungen $(date -u +%Y-%m-%d)"
           git push
