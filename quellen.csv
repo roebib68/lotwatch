@@ -1,7 +1,6 @@
 "quelle","name","land","lizenz","lizenz_url","abruf","anzeige"
+"eu_rasff","Europäische Kommission, RASFF (Schnellwarnsystem für Lebens- und Futtermittel), iRASFF-API","EU","CC BY 4.0","https://data.europa.eu/data/datasets/restored_rasff","JSON-API api.datalake.sante.service.ec.europa.eu (ohne Schlüssel)","gekürzt, übersetzt, eingeordnet, Quellenangabe und Link; keine Firmennamen in der Quelle"
 "fr_rappelconso","RappelConso (DGCCRF)","FR","Licence Ouverte 2.0","https://www.etalab.gouv.fr/licence-ouverte-open-licence/","JSON-API data.economie.gouv.fr","voll, Quellenangabe, Daten geändert"
 "uk_fsa","Food Standards Agency Food Alerts","GB","Open Government Licence v3.0","https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/","API data.food.gov.uk","voll, Quellenangabe"
 "us_openfda","U.S. FDA openFDA Food Enforcement","US","CC0 1.0","https://open.fda.gov/license/","API api.fda.gov","voll"
 "ca_recalls","Government of Canada Recalls and Safety Alerts (CFIA)","CA","Open Government Licence – Canada","https://open.canada.ca/en/open-government-licence-canada","JSON-Komplettabzug","voll, Quellenangabe; Datum = zuletzt aktualisiert"
-"de_bfr","Bundesinstitut für Risikobewertung","DE","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/","Atom-Feed bfr.bund.de/feed.xml","Titel, Datum, Link, Namensnennung"
-"eu_ecdc","European Centre for Disease Prevention and Control","EU","CC BY 4.0","https://www.ecdc.europa.eu/en/copyright","RSS (Risk Assessments, News), nur lebensmittelbezogen","Titel, Datum, Link, Namensnennung"

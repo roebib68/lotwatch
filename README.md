@@ -8,15 +8,15 @@
 - `daten/lauf-protokoll.csv` – Ergebnis jedes Laufs je Quelle. / Result of every run per source.
 - `quellen.csv` – Quellen, Lizenzen, Art der Anzeige. / Sources, licences, display rules.
 
-Spalten / columns: `id, version, vorgang_id, status, erfasst_am, veroeffentlicht_am, quelle, quelle_typ, quelle_url, original_id, land, art, produkt, produktgruppe, hersteller, los, mhd, grund, erreger_stoff, rohstoff_bezug, betroffene_regionen, sprache, original_titel, quellenvermerk, hinweis_korrektur`
+Spalten / columns: `id, version, vorgang_id, status, erfasst_am, veroeffentlicht_am, quelle, quelle_typ, quelle_url, link, original_id, land, meldeland, ursprung, art, produkt, produkt_de, produktgruppe, hersteller, los, mhd, grund, grund_text, erreger_stoff, typ, rohstoff_id, rohstoff_name, ursache_rohstoff, relevanz, einordnung, betroffene_regionen, sprache, original_titel, quellenvermerk, hinweis_korrektur`
 
-`grund`, `erreger_stoff` und `rohstoff_bezug` sind eine automatische Einordnung nach Stichwörtern und können falsch sein. Maßgeblich ist immer die verlinkte Originalmeldung. / `grund`, `erreger_stoff` and `rohstoff_bezug` are an automatic keyword classification and may be wrong. The linked original notice is always authoritative.
+`typ` trennt Rohstoffe (Zutaten, wie Bäckereien und Hersteller sie einkaufen), Frischware (Fleisch, Fisch, Obst, Gemüse) und Fertigprodukte. `grund` und `erreger_stoff` stammen nur aus dem Rückrufgrund (`grund_text`), nie aus dem Produktnamen. `rohstoff_id` verweist auf die Alatik-Rohstoffdatenbank (https://alatik.de/rohstoff-datenbank/). `einordnung` = `geprueft` (einzeln gegen das Original geprüft, Urteile in `daten/pruefung.csv`) oder `automatisch` (Regeln in `einordnung.py`, kann falsch sein). Maßgeblich ist immer die Originalmeldung. / `typ` separates ingredients, fresh produce and finished products; classification is partly automatic and may be wrong.
 
 ## Quellen und Lizenzen / Sources and licences
-RappelConso (DGCCRF, FR) – Licence Ouverte 2.0 · Food Standards Agency (UK) – Open Government Licence v3.0 · U.S. FDA openFDA – CC0 · Government of Canada / CFIA – Open Government Licence – Canada · Bundesinstitut für Risikobewertung (BfR) – CC BY 4.0 · ECDC – CC BY 4.0. Daten geändert (gekürzt, eingeordnet). / Data modified (shortened, classified).
+Europäische Kommission, RASFF – CC BY 4.0 · RappelConso (DGCCRF, FR) – Licence Ouverte 2.0 · Food Standards Agency (UK) – Open Government Licence v3.0 · U.S. FDA openFDA – CC0 · Government of Canada / CFIA – Open Government Licence – Canada. Daten geändert (gekürzt, übersetzt, eingeordnet). / Data modified (shortened, translated, classified).
 
 ## Haftung / Liability
 Keine Gewähr für Vollständigkeit und Richtigkeit. Diese Sammlung ersetzt keine amtliche Warnung. / No warranty of completeness or accuracy. This collection does not replace official warnings.
 
 ## Lauf / Run
-`python sammler.py --tage 56` (nur Python-Standardbibliothek / standard library only). GitHub Actions: täglich, siehe `.github/workflows/sammeln.yml`.
+`python sammler.py --tage 365` (nur Python-Standardbibliothek / standard library only). GitHub Actions: täglich die letzten 14 Tage, siehe `.github/workflows/sammeln.yml`. Bestand bis 04.12.2026 im alten Schema: `daten/meldungen-bis-26-12-04-altes-schema.csv`.

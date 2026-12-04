@@ -1,0 +1,657 @@
+id,bezeichnung,kategorie
+ANTIOX-001,L-Ascorbinsäure,Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-002,L-Cystein (Hydrochlorid),Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-003,Azodicarbonamid (ADA),Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-004,Kaliumbromat,Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-005,Tocopherole (Vitamin E),Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-006,Rosmarinextrakt,Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-007,Ascorbylpalmitat,Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-008,"Mehlbehandlungsmittel (Bromat, Azodicarbonamid)",Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-009,"BHA, BHT",Antioxidantien und Mehlbehandlungsmittel
+ANTIOX-010,Kalium- und Calciumbromat,Antioxidantien und Mehlbehandlungsmittel
+AROMA-001,Bourbon-Vanille / Vanilleextrakt,Aromen und Gewürze
+AROMA-002,Zimt (Ceylon / Cassia),Aromen und Gewürze
+AROMA-003,Bittermandel-Aroma / Benzaldehyd,Aromen und Gewürze
+AROMA-004,Zimtpulver,Aromen und Gewürze
+AROMA-005,"Brotgewürz (Kümmel, Koriander, Fenchel, Anis)",Aromen und Gewürze
+AROMA-006,Kümmel (ganz/gemahlen),Aromen und Gewürze
+AROMA-007,Koriander (ganz/gemahlen),Aromen und Gewürze
+AROMA-008,Fenchelsamen,Aromen und Gewürze
+AROMA-009,Anis,Aromen und Gewürze
+AROMA-010,Muskatnuss/-blüte,Aromen und Gewürze
+AROMA-011,Kardamom,Aromen und Gewürze
+AROMA-012,Ingwer (Pulver),Aromen und Gewürze
+AROMA-013,Nelken,Aromen und Gewürze
+AROMA-014,Piment (Nelkenpfeffer),Aromen und Gewürze
+AROMA-015,Orangenschale (Pulver/Zeste),Aromen und Gewürze
+AROMA-016,Zitronenschale (Pulver/Zeste),Aromen und Gewürze
+AROMA-017,Bitteraroma (Mandelaroma),Aromen und Gewürze
+AROMA-018,Butteraroma,Aromen und Gewürze
+AROMA-019,Rum-Aroma,Aromen und Gewürze
+AROMA-020,Schokoladenstückchen/-tropfen,Aromen und Gewürze
+AROMA-021,Marzipan(rohmasse),Aromen und Gewürze
+AROMA-022,Rosenwasser,Aromen und Gewürze
+AROMA-023,Spekulatiusgewürz,Aromen und Gewürze
+AROMA-024,Lebkuchengewürz,Aromen und Gewürze
+AROMA-025,"Aromen (Vanille, Rauch, „natürlich“)",Aromen und Gewürze
+AROMA-026,Chili- und Cayennepfeffer,Aromen und Gewürze
+AROMA-027,Curry und Gewürzmischungen,Aromen und Gewürze
+AROMA-028,Kamille / Kräutertees,Aromen und Gewürze
+AROMA-029,"Kräuter, getrocknet (Oregano, Thymian, Petersilie)",Aromen und Gewürze
+AROMA-030,Kurkuma,Aromen und Gewürze
+AROMA-031,Paprikapulver,Aromen und Gewürze
+AROMA-032,Pfeffer,Aromen und Gewürze
+AROMA-033,Safran,Aromen und Gewürze
+AROMA-034,Sternanis,Aromen und Gewürze
+AROMA-035,Sumach,Aromen und Gewürze
+AROMA-036,Wasabi,Aromen und Gewürze
+AROMA-037,Flüssigrauch / Raucharoma,Aromen und Gewürze
+AROMA-038,Ingwerpulver,Aromen und Gewürze
+CLAIM-001,Bio-Rohstoffe (alle),Claims und Herkunftsangaben (nur FraudHistory)
+CLAIM-002,Halal- / Koscher-Ware,Claims und Herkunftsangaben (nur FraudHistory)
+CLAIM-003,"Zertifizierte Rohstoffe (Fairtrade, MSC, ASC, UTZ)",Claims und Herkunftsangaben (nur FraudHistory)
+EI-001,Vollei (Schalenei / Flüssigei),Eier und Eiprodukte
+EI-002,Eiklar / Eiweiß (frisch oder pasteurisiert),Eier und Eiprodukte
+EI-003,Eigelb (frisch oder pasteurisiert),Eier und Eiprodukte
+EI-004,"Käse (Hartkäse, Reibekäse, Parmigiano)",Eier und Eiprodukte
+EI-005,Kaseine / Kaseinate,Eier und Eiprodukte
+EI-006,Speiseeis,Eier und Eiprodukte
+EMULG-001,Lecithin (Sonnenblume),Emulgatoren
+EMULG-002,Mono- und Diglyceride von Speisefettsäuren (E471),Emulgatoren
+EMULG-003,Sojalecithin,Emulgatoren
+EMULG-004,DATEM (Mono-/Diacetylweinsäureester),Emulgatoren
+EMULG-005,Natriumstearoyl-2-lactylat (SSL/NSL),Emulgatoren
+EMULG-006,Calciumstearoyl-2-lactylat (CSL),Emulgatoren
+EMULG-007,Ethoxylierte Monoglyceride (EMG),Emulgatoren
+EMULG-008,Polysorbat 60,Emulgatoren
+EMULG-009,Polysorbat 65,Emulgatoren
+EMULG-010,Propylenglycolmonoester (PGME),Emulgatoren
+EMULG-011,Polyglycerinester von Speisefettsäuren,Emulgatoren
+EMULG-012,Saccharoseester von Speisefettsäuren,Emulgatoren
+EMULG-013,Ammoniumphosphatide,Emulgatoren
+EMULG-014,Sorbitanmonostearat,Emulgatoren
+EMULG-015,Sorbitanmonooleat,Emulgatoren
+EMULG-016,Polyglycerin-Polyricinoleat (PGPR),Emulgatoren
+EMULG-017,"Stearoyllactylate (SSL, CSL)",Emulgatoren
+ENZ-001,Alpha-Amylase (mikrobiell),Enzyme
+ENZ-002,Xylanase (Hemizellulase),Enzyme
+ENZ-003,Lipase (Back),Enzyme
+ENZ-004,Fungale Alpha-Amylase (aus Aspergillus oryzae),Enzyme
+ENZ-005,Bakterielle Alpha-Amylase (aus Bacillus amyloliquefaciens),Enzyme
+ENZ-006,Maltogene Amylase,Enzyme
+ENZ-007,Glucoamylase,Enzyme
+ENZ-008,Bakterielle Xylanase,Enzyme
+ENZ-009,Phospholipase,Enzyme
+ENZ-010,Galactolipase,Enzyme
+ENZ-011,Glucoseoxidase (GOX),Enzyme
+ENZ-012,Hexoseoxidase (HOX),Enzyme
+ENZ-013,Fungale Protease,Enzyme
+ENZ-014,Bakterielle Protease,Enzyme
+ENZ-015,Cellulase,Enzyme
+ENZ-016,Transglutaminase,Enzyme
+ENZ-017,Lipoxygenase (LOX),Enzyme
+ENZ-018,Laccase,Enzyme
+ENZ-019,Peroxidase,Enzyme
+ENZ-020,Pyranoseoxidase,Enzyme
+ENZ-021,Sulfhydryloxidase,Enzyme
+ENZ-022,L-Aminosäureoxidase,Enzyme
+ENZ-023,Kohlenhydratoxidase,Enzyme
+ENZ-024,Pektatlyase,Enzyme
+ENZ-025,Pektinase,Enzyme
+ENZ-026,Acyltransferase,Enzyme
+ENZ-027,Protein-Disulfid-Isomerase,Enzyme
+ENZ-028,Asparaginase,Enzyme
+ENZ-029,Pentosanase,Enzyme
+ENZ-030,Beta-Glucanase,Enzyme
+ENZ-031,"Backenzyme (Amylasen, Xylanasen)",Enzyme
+ENZ-032,Enzympräparate (allgemein),Enzyme
+ENZ-033,Labenzyme (Chymosin),Enzyme
+ENZ-034,Lysozym,Enzyme
+ENZ-035,"Invertase, Lysozym",Enzyme
+ENZ-036,"Proteasen (Papain, Bromelain, Ficin)",Enzyme
+ERSATZ-001,Eiersatz (vegan),Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-002,Fleischalternativen (pflanzlich),Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-003,Haferdrink,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-004,Mandeldrink,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-005,Pflanzliche Käsealternativen,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-006,Pflanzliche Sahne / Barista-Drinks,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-007,Seitan,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-008,Sojadrink,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-009,Texturiertes Pflanzenprotein,Ersatzprodukte (vegan/pflanzlich)
+ERSATZ-010,Tofu / Tempeh,Ersatzprodukte (vegan/pflanzlich)
+FARB-001,Zuckerkulör (einfach),Farbstoffe
+FARB-002,Zuckerkulör (Sulfitlauge),Farbstoffe
+FARB-003,Zuckerkulör (Ammoniak),Farbstoffe
+FARB-004,Zuckerkulör (Ammoniumsulfit),Farbstoffe
+FARB-005,Beta-Carotin,Farbstoffe
+FARB-006,Annatto (Norbixin/Bixin),Farbstoffe
+FARB-007,Paprikaextrakt (Capsanthin),Farbstoffe
+FARB-008,Riboflavin (Vitamin B2),Farbstoffe
+FARB-009,Kurkumin,Farbstoffe
+FARB-010,Rote-Bete-Saft/-Pulver,Farbstoffe
+FARB-011,Spinatpulver,Farbstoffe
+FARB-012,Aktivkohle (pflanzlich),Farbstoffe
+FARB-013,Titandioxid,Farbstoffe
+FARB-014,Farbstoff Cochenille/Karmin,Farbstoffe
+FARB-015,"Farbstoffe (Karamell, Carotin, Kurkumin, Zuckerkulör)",Farbstoffe
+FARB-016,Carminsäure,Farbstoffe
+FARB-017,Kupferchlorophyllin,Farbstoffe
+FARB-018,Tartrazin,Farbstoffe
+FARB-019,Chinolingelb,Farbstoffe
+FARB-020,Gelborange S,Farbstoffe
+FARB-021,"Azorubin, Cochenillerot A, Allurarot AC",Farbstoffe
+FARB-022,"Patentblau V, Indigotin, Brillantblau FCF",Farbstoffe
+FARB-023,"Chlorophylle, Kupferkomplexe",Farbstoffe
+FARB-024,Carotine,Farbstoffe
+FARB-025,Lutein,Farbstoffe
+FARB-026,Betanin (Rote Bete),Farbstoffe
+FARB-027,Anthocyane,Farbstoffe
+FARB-028,Eisenoxide und -hydroxide,Farbstoffe
+FARB-029,Alkannin,Farbstoffe
+FARB-030,Gelb 2G,Farbstoffe
+FARB-031,Ponceau SX,Farbstoffe
+FARB-032,Rot 2G,Farbstoffe
+FARB-033,Echtgrün FCF,Farbstoffe
+FASER-001,Weizenfaser,Ballaststoffe und Fasern
+FASER-002,Haferfaser,Ballaststoffe und Fasern
+FASER-003,Roggenfaser,Ballaststoffe und Fasern
+FASER-004,Apfelfaser,Ballaststoffe und Fasern
+FASER-005,Erbsenfaser,Ballaststoffe und Fasern
+FASER-006,Bambussfaser,Ballaststoffe und Fasern
+FASER-007,Kartoffelfaser,Ballaststoffe und Fasern
+FASER-008,Zuckerrübenfaser (Rübenschnitzel),Ballaststoffe und Fasern
+FASER-009,Zitrusfaser (Citrus Fiber),Ballaststoffe und Fasern
+FASER-010,Cellulose (pulverisiert),Ballaststoffe und Fasern
+FASER-011,Inulin (Chicorée),Ballaststoffe und Fasern
+FASER-012,Polydextrose,Ballaststoffe und Fasern
+FASER-013,Weizenkeime,Ballaststoffe und Fasern
+FASER-014,Weizenkleie,Ballaststoffe und Fasern
+FASER-015,Roggenkleie,Ballaststoffe und Fasern
+FASER-016,Resistente Stärke,Ballaststoffe und Fasern
+FETT-001,Butter (Sauerrahm / Süßrahm),Fette und Öle
+FETT-002,Backmargarine / Ziehmargarine,Fette und Öle
+FETT-003,Kakaobutter,Fette und Öle
+FETT-004,Kokosfett / Kokosöl (gehärtet),Fette und Öle
+FETT-005,Butterreinfett / Butterschmalz,Fette und Öle
+FETT-006,Kokosfett-Pulver (sprühgetrocknet),Fette und Öle
+FETT-007,Sojaöl,Fette und Öle
+FETT-008,Maiskeimöl,Fette und Öle
+FETT-009,Butterfett (wasserfreies Milchfett),Fette und Öle
+FETT-010,Frittierfett,Fette und Öle
+FETT-011,Sheabutter (Karité),Fette und Öle
+FISCH-001,Anchovis / Sardellen,Fisch und Meeresfrüchte
+FISCH-002,"Fischfilet (Kabeljau, Red Snapper, Wolfsbarsch, Butterfisch)",Fisch und Meeresfrüchte
+FISCH-003,Garnelen / Scampi / Meeresfrüchte,Fisch und Meeresfrüchte
+FISCH-004,Kaviar / Störrogen,Fisch und Meeresfrüchte
+FISCH-005,Krabbenfleisch / Surimi,Fisch und Meeresfrüchte
+FISCH-006,Lachs,Fisch und Meeresfrüchte
+FISCH-007,Thunfisch,Fisch und Meeresfrüchte
+FISCH-008,Fischstäbchen / panierter Fisch,Fisch und Meeresfrüchte
+FISCH-009,Hummer / Langusten,Fisch und Meeresfrüchte
+FISCH-010,Jakobsmuscheln,Fisch und Meeresfrüchte
+FISCH-011,Tintenfisch / Kalmar,Fisch und Meeresfrüchte
+FLEISCH-001,"Fleisch (Rind, Schwein, Geflügel, Lamm)",Fleisch und Fleischerzeugnisse
+FLEISCH-002,Schinken / Formfleisch,Fleisch und Fleischerzeugnisse
+FLEISCH-003,Döner / Kebab,Fleisch und Fleischerzeugnisse
+FLEISCH-004,Separatorenfleisch / Brät-Streckung,Fleisch und Fleischerzeugnisse
+FLEISCH-005,Weidefleisch / Bio-Fleisch,Fleisch und Fleischerzeugnisse
+FLEISCH-006,"Wildfleisch (Reh, Hirsch, Wildschwein)",Fleisch und Fleischerzeugnisse
+GETRAENK-001,"Alkoholische Getränke (Wodka, Whisky, Rum)",Getränke
+GETRAENK-002,"Tee (schwarz, grün, Matcha)",Getränke
+GETRAENK-003,Wein,Getränke
+GETRAENK-004,Mineralwasser / Quellwasser,Getränke
+HONIG-001,Blütenhonig,Honig und Honigersatz
+HONIG-002,Honigtau- / Waldhonig,Honig und Honigersatz
+HONIG-003,"Sortenhonig (z. B. Akazie, Raps)",Honig und Honigersatz
+HONIG-004,Invertzuckersirup (Honig-Ersatz in der Funktion),Honig und Honigersatz
+HONIG-005,Agavendicksaft,Honig und Honigersatz
+HONIG-006,Ahornsirup,Honig und Honigersatz
+HONIG-007,Reissirup / Getreidesirup,Honig und Honigersatz
+HONIG-008,Manuka-Honig,Honig und Honigersatz
+HONIG-009,"Honig-/Sirupstreckmittel (Reis-, Mais-, Zuckersirupe)",Honig und Honigersatz
+KAFFEE-001,Röstkaffee (Arabica / Blend),Kaffee und Kaffeeprodukte
+KAFFEE-002,Kaffee-Extrakt / Espresso-Reduktion,Kaffee und Kaffeeprodukte
+KAFFEE-003,Löslicher Kaffee,Kaffee und Kaffeeprodukte
+KAKAO-001,Kakaomasse / Kakaolikör,Kakao und Schokolade
+KAKAO-002,Kakaopulver (stark / schwach entölt),Kakao und Schokolade
+KAKAO-003,Kuvertüre dunkel (≥ 35 % Kakaotrockenmasse),Kakao und Schokolade
+KAKAO-004,Kuvertüre milch / Vollmilch,Kakao und Schokolade
+KAKAO-005,Weiße Kuvertüre / weiße Schokolade,Kakao und Schokolade
+KAKAO-006,Kakaopulver schwach entölt,Kakao und Schokolade
+KAKAO-007,Kakaopulver stark entölt,Kakao und Schokolade
+KAKAO-ALT-001,Johannisbrotkernmehl (Carob),Kakaoalternativen
+KAKAO-ALT-002,Gerstenmalzmehl / Malzextrakt,Kakaoalternativen
+KAKAO-ALT-003,Kichererbsen-Kakao-Ersatz (geröstet),Kakaoalternativen
+KONS-001,Calciumpropionat,Konservierungsmittel
+KONS-002,Natriumpropionat,Konservierungsmittel
+KONS-003,Propionsäure,Konservierungsmittel
+KONS-004,Kaliumpropionat,Konservierungsmittel
+KONS-005,Sorbinsäure,Konservierungsmittel
+KONS-006,Kaliumsorbat,Konservierungsmittel
+KONS-007,Natriumsorbat,Konservierungsmittel
+KONS-008,Ethanol (Sprühkonservierung),Konservierungsmittel
+KONS-009,Essig/Branntweinessig (Vinegar),Konservierungsmittel
+KONS-010,Natamycin,Konservierungsmittel
+KONS-011,Kultiviertes Weizenmehl (Fermentat),Konservierungsmittel
+KONS-012,Kultivierte Dextrose (Fermentat),Konservierungsmittel
+KONS-013,Kultivierte Molke (Fermentat),Konservierungsmittel
+KONS-014,Kultivierter Zucker (Fermentat),Konservierungsmittel
+KONS-015,Ebereschenextrakt (Rowanberry Extract),Konservierungsmittel
+KONS-016,Essigpulver (Vinegar Powder),Konservierungsmittel
+KONS-017,"Konservierungsstoffe (Benzoe-, Sorbinsäure)",Konservierungsmittel
+KONS-018,Nitrit / Nitrat (Pökelsalz),Konservierungsmittel
+KONS-019,"Sorbinsäure, Kaliumsorbat",Konservierungsmittel
+KONS-020,"Benzoesäure, Natriumbenzoat",Konservierungsmittel
+KONS-021,Schwefeldioxid und Sulfite,Konservierungsmittel
+KONS-022,"Nisin, Natamycin",Konservierungsmittel
+KONS-023,Propionsäure und Propionate,Konservierungsmittel
+LEGUM-001,"Sojamehl (vollfett, enzymaktiv)",Leguminosen
+LEGUM-002,Erbsenmehl,Leguminosen
+LEGUM-003,Bohnenmehl (weiß),Leguminosen
+LEGUM-004,Lupinenmehl,Leguminosen
+LEGUM-005,Linsenmehl,Leguminosen
+MALZ-001,Gerstenmalzmehl (inaktiv/diastatisch),Malzprodukte
+MALZ-002,"Gerstenmalzmehl (aktiv, diastatisch)",Malzprodukte
+MALZ-003,Gerstensauermalzschrot,Malzprodukte
+MALZ-004,Roggenmalzmehl,Malzprodukte
+MALZ-005,Roggenmalzschrot,Malzprodukte
+MALZ-006,Weizenmalzmehl,Malzprodukte
+MALZ-007,Weizenmalzschrot,Malzprodukte
+MALZ-008,Dinkelmalzmehl,Malzprodukte
+MALZ-009,Röstmalz (Farbmalz),Malzprodukte
+MALZ-010,Karamellmalz,Malzprodukte
+MALZ-011,Malzessig,Malzprodukte
+MALZ-012,Helles Gerstenmalz (Pilsner),Malzprodukte
+MALZ-013,Münchner Malz,Malzprodukte
+MALZ-014,Weizenmalz,Malzprodukte
+MALZ-015,Roggenmalz,Malzprodukte
+MALZ-016,Backmalz / Malzmehl (enzymaktiv),Malzprodukte
+MEHL-001,Weizenmehl Type 550,Mehle und Getreideprodukte
+MEHL-002,Weizenmehl Type 1050,Mehle und Getreideprodukte
+MEHL-003,Dinkelmehl Type 630,Mehle und Getreideprodukte
+MEHL-004,Roggenmehl Type 997,Mehle und Getreideprodukte
+MEHL-005,Reismehl (glutenfrei),Mehle und Getreideprodukte
+MEHL-006,Buchweizenmehl,Mehle und Getreideprodukte
+MEHL-007,Weizenmehl Type 405,Mehle und Getreideprodukte
+MEHL-008,Stärke (Weizen / Mais / Kartoffel),Mehle und Getreideprodukte
+MEHL-009,Weizenstärke,Mehle und Getreideprodukte
+MEHL-010,Maisstärke,Mehle und Getreideprodukte
+MEHL-011,Kartoffelstärke,Mehle und Getreideprodukte
+MEHL-012,Weizenmehl Type 812,Mehle und Getreideprodukte
+MEHL-013,Weizenmehl Type 1600,Mehle und Getreideprodukte
+MEHL-014,Weizenvollkornmehl,Mehle und Getreideprodukte
+MEHL-015,Weizenvollkornschrot,Mehle und Getreideprodukte
+MEHL-016,Roggenmehl Type 1150,Mehle und Getreideprodukte
+MEHL-017,Roggenmehl Type 1370,Mehle und Getreideprodukte
+MEHL-018,Roggenvollkornmehl,Mehle und Getreideprodukte
+MEHL-019,Roggenvollkornschrot,Mehle und Getreideprodukte
+MEHL-020,Dinkelvollkornmehl,Mehle und Getreideprodukte
+MEHL-021,Gerstenmehl,Mehle und Getreideprodukte
+MEHL-022,Hafermehl,Mehle und Getreideprodukte
+MEHL-023,Haferflocken (Vollkorn),Mehle und Getreideprodukte
+MEHL-024,Haferkleie,Mehle und Getreideprodukte
+MEHL-025,Maismehl (Corn Meal),Mehle und Getreideprodukte
+MEHL-026,Tapiokastärke (nativ),Mehle und Getreideprodukte
+MEHL-027,Hartweizengrieß (Semolina),Mehle und Getreideprodukte
+MEHL-028,Hartweizendunst,Mehle und Getreideprodukte
+MEHL-029,Weizenquellmehl,Mehle und Getreideprodukte
+MEHL-030,Roggenquellmehl,Mehle und Getreideprodukte
+MEHL-031,Kartoffelquellmehl,Mehle und Getreideprodukte
+MEHL-032,Buchweizen(mehl),Mehle und Getreideprodukte
+MEHL-033,Hirsemehl/-flocken,Mehle und Getreideprodukte
+MEHL-034,Triticale(mehl),Mehle und Getreideprodukte
+MEHL-035,Kamut/Khorasan-Weizen,Mehle und Getreideprodukte
+MEHL-036,Emmermehl,Mehle und Getreideprodukte
+MEHL-037,Einkornmehl,Mehle und Getreideprodukte
+MEHL-038,Teffmehl,Mehle und Getreideprodukte
+MEHL-039,Purpurweizen(mehl),Mehle und Getreideprodukte
+MEHL-040,Bulgur (geschroteter Weizen),Mehle und Getreideprodukte
+MEHL-041,Cracked Wheat,Mehle und Getreideprodukte
+MEHL-042,Dinkel,Mehle und Getreideprodukte
+MEHL-043,Eiernudeln,Mehle und Getreideprodukte
+MEHL-044,Einkorn / Emmer,Mehle und Getreideprodukte
+MEHL-045,Hafer (glutenfrei),Mehle und Getreideprodukte
+MEHL-046,Hartweizen / Pasta,Mehle und Getreideprodukte
+MEHL-047,"Reis (Basmati, Jasmin)",Mehle und Getreideprodukte
+MEHL-048,Vollkornmehl / Vollkornbrot,Mehle und Getreideprodukte
+MEHL-049,Weizenschrot / Backschrot,Mehle und Getreideprodukte
+MEHL-050,Weichweizengrieß,Mehle und Getreideprodukte
+MEHL-051,Mehl Tipo 00 (Italien),Mehle und Getreideprodukte
+MEHL-052,Bio-Weizenmehl,Mehle und Getreideprodukte
+MEHL-053,Backmehl mit Zusätzen,Mehle und Getreideprodukte
+MEHL-054,Gebleichtes Mehl,Mehle und Getreideprodukte
+MEHL-055,Hartweizenmehl (Semola rimacinata),Mehle und Getreideprodukte
+MEHL-056,Roggenmehl Type 815,Mehle und Getreideprodukte
+MEHL-057,Roggenmehl Type 1740,Mehle und Getreideprodukte
+MEHL-058,Roggenschrot / Roggenbackschrot,Mehle und Getreideprodukte
+MEHL-059,Dinkelmehl Type 812,Mehle und Getreideprodukte
+MEHL-060,Dinkelmehl Type 1050,Mehle und Getreideprodukte
+MEHL-061,Dinkelgrieß,Mehle und Getreideprodukte
+MEHL-062,Dinkelschrot,Mehle und Getreideprodukte
+MEHL-063,Grünkern,Mehle und Getreideprodukte
+MEHL-064,Dinkelflocken,Mehle und Getreideprodukte
+MEHL-065,Urdinkel (Sortenclaim),Mehle und Getreideprodukte
+MEHL-066,"Gerstengraupen (Rollgerste, Perlgraupen)",Mehle und Getreideprodukte
+MEHL-067,Gerstenflocken,Mehle und Getreideprodukte
+MEHL-068,Gerstengrütze,Mehle und Getreideprodukte
+MEHL-069,Haferflocken kernig (Großblatt),Mehle und Getreideprodukte
+MEHL-070,Haferflocken zart (Kleinblatt),Mehle und Getreideprodukte
+MEHL-071,Instant-Haferflocken,Mehle und Getreideprodukte
+MEHL-072,Hafergrütze / Haferschrot,Mehle und Getreideprodukte
+MEHL-073,Glutenfreier Hafer,Mehle und Getreideprodukte
+MEHL-074,Maisgrieß / Polenta,Mehle und Getreideprodukte
+MEHL-075,Maisflocken,Mehle und Getreideprodukte
+MEHL-076,"Langkornreis, weiß (poliert)",Mehle und Getreideprodukte
+MEHL-077,Parboiled-Reis,Mehle und Getreideprodukte
+MEHL-078,Naturreis (Vollkornreis),Mehle und Getreideprodukte
+MEHL-079,Basmatireis,Mehle und Getreideprodukte
+MEHL-080,Jasminreis (Hom Mali),Mehle und Getreideprodukte
+MEHL-081,"Risottoreis (Arborio, Carnaroli, Vialone Nano)",Mehle und Getreideprodukte
+MEHL-082,Rundkornreis (Milchreis),Mehle und Getreideprodukte
+MEHL-083,"Klebreis (Sushireis, Glutinous)",Mehle und Getreideprodukte
+MEHL-084,Wildreis,Mehle und Getreideprodukte
+MEHL-085,Schwarzer und roter Reis,Mehle und Getreideprodukte
+MEHL-086,Reisstärke,Mehle und Getreideprodukte
+MEHL-087,Goldhirse (Rispenhirse),Mehle und Getreideprodukte
+MEHL-088,Sorghum (Mohrenhirse),Mehle und Getreideprodukte
+MEHL-089,Teff,Mehle und Getreideprodukte
+MEHL-090,Fingerhirse (Ragi),Mehle und Getreideprodukte
+MILCH-001,"Vollmilch / Milch 3,5 %",Milch und Milchprodukte
+MILCH-002,Schlagsahne / Rahm ≥ 30 % Fett,Milch und Milchprodukte
+MILCH-003,Vollmilchpulver,Milch und Milchprodukte
+MILCH-004,Magermilchpulver,Milch und Milchprodukte
+MILCH-005,Süßmolkenpulver,Milch und Milchprodukte
+MILCH-006,Sauermolkenpulver,Milch und Milchprodukte
+MILCH-007,Buttermilchpulver,Milch und Milchprodukte
+MILCH-008,Quarkpulver,Milch und Milchprodukte
+MILCH-009,Joghurtpulver,Milch und Milchprodukte
+MILCH-010,Sahnepulver (Rahmpulver),Milch und Milchprodukte
+MILCH-011,Casein/Caseinat (Natrium-/Calcium-),Milch und Milchprodukte
+MILCH-012,Molkenproteinkonzentrat (WPC),Milch und Milchprodukte
+MILCH-013,Kondensmilch (gesüßt/ungesüßt),Milch und Milchprodukte
+MILCH-014,Laktosefreie Milchpulver,Milch und Milchprodukte
+MILCH-015,"Schaf-, Ziegen-, Büffelmilch und -käse (Feta, Pecorino, Büffelmozzarella)",Milch und Milchprodukte
+MILCH-016,A2-Milch,Milch und Milchprodukte
+MILCH-017,Joghurt / Quark,Milch und Milchprodukte
+MILCH-018,Kamel- / Eselsmilch,Milch und Milchprodukte
+MILCH-019,Laktosefreie Milchprodukte,Milch und Milchprodukte
+MILCH-020,Rohmilch / Weidemilch / Heumilch (g.t.S.),Milch und Milchprodukte
+MILCH-021,"Vollmilch, standardisiert",Milch und Milchprodukte
+MILCH-022,"Vollmilch, naturbelassen",Milch und Milchprodukte
+MILCH-023,Fettarme Milch,Milch und Milchprodukte
+MILCH-024,Entrahmte Milch (Magermilch),Milch und Milchprodukte
+MILCH-025,"Frischmilch, pasteurisiert",Milch und Milchprodukte
+MILCH-026,ESL-Milch,Milch und Milchprodukte
+MILCH-027,H-Milch (UHT),Milch und Milchprodukte
+MILCH-028,Sterilmilch,Milch und Milchprodukte
+MILCH-029,Rekonstituierte Milch,Milch und Milchprodukte
+MILCH-030,Bio-Milch,Milch und Milchprodukte
+MINERAL-001,Tricalciumphosphat,Mineralstoffe und Vitamine
+MINERAL-002,Eisenfumarat / Eisensulfat,Mineralstoffe und Vitamine
+MINERAL-003,Zinksulfat / Zinkoxid,Mineralstoffe und Vitamine
+MINERAL-004,Thiamin (B1),Mineralstoffe und Vitamine
+MINERAL-005,Niacin/Niacinamid (B3),Mineralstoffe und Vitamine
+MINERAL-006,Folsäure (B9),Mineralstoffe und Vitamine
+MINERAL-007,Ammoniumchlorid,Mineralstoffe und Vitamine
+MINERAL-008,Vitamin- und Mineralstoff-Premixe,Mineralstoffe und Vitamine
+MINERAL-009,"Eisen(II)-gluconat, Eisen(II)-lactat",Mineralstoffe und Vitamine
+NEM-001,Acai-/Superfruchtpulver,Superfood und Nahrungsergänzung
+NEM-002,Ginseng,Superfood und Nahrungsergänzung
+NEM-003,Nahrungsergänzungsmittel / Sportnahrung,Superfood und Nahrungsergänzung
+NEM-004,"Algen (Spirulina, Chlorella, Nori)",Superfood und Nahrungsergänzung
+NEM-005,"Bienenprodukte (Gelée royale, Propolis, Blütenpollen)",Superfood und Nahrungsergänzung
+NEM-006,CBD- / Hanfprodukte,Superfood und Nahrungsergänzung
+NEM-007,"Chia-, Lein-, Hanfsamen",Superfood und Nahrungsergänzung
+NEM-008,Goji-Beeren,Superfood und Nahrungsergänzung
+NEM-009,Insektenprotein,Superfood und Nahrungsergänzung
+NEM-010,"Superfood-Pulver (Moringa, Ashwagandha, Maca)",Superfood und Nahrungsergänzung
+NUSS-001,"Mandeln (süß, blanchiert / mit Haut)",Nüsse und Ölsamen
+NUSS-002,Haselnüsse (geröstet / natur),Nüsse und Ölsamen
+NUSS-003,Walnüsse,Nüsse und Ölsamen
+NUSS-004,Pistazien,Nüsse und Ölsamen
+NUSS-005,Marzipanrohmasse,Nüsse und Ölsamen
+NUSS-006,Nougat / Nuss-Nougat-Creme-Grundlage,Nüsse und Ölsamen
+NUSS-007,"Nüsse (Pistazie, Walnuss, Cashew)",Nüsse und Ölsamen
+NUSS-008,Mandel- und Nussmehle,Nüsse und Ölsamen
+OBST-001,Aprikosenmarmelade / -konfitüre (zum Fixieren),Obst und Fruchtprodukte
+OBST-002,"Fruchtpüree (Himbeere, Mango, etc.)",Obst und Fruchtprodukte
+OBST-003,Rosinen / Sultaninen,Obst und Fruchtprodukte
+OBST-004,Zitronat / Orangeat,Obst und Fruchtprodukte
+OBST-005,Apfelsaft,Obst und Fruchtprodukte
+OBST-006,"Cranberry (getrocknet, Saft)",Obst und Fruchtprodukte
+OBST-007,"Fruchtsäfte und -konzentrate (Granatapfel, Kirsche, Traube)",Obst und Fruchtprodukte
+OBST-008,Orangensaft,Obst und Fruchtprodukte
+OBST-009,Pilze / Trüffel / Trüffelöl,Obst und Fruchtprodukte
+OBST-010,Tomatenmark,Obst und Fruchtprodukte
+OBST-011,"Heidelbeeren (Tiefkühl, getrocknet)",Obst und Fruchtprodukte
+OBST-012,Oliven (Tafeloliven),Obst und Fruchtprodukte
+OEL-001,Rapsöl,Öle und Speisefette
+OEL-002,Sonnenblumenöl,Öle und Speisefette
+OEL-003,Olivenöl (nativ extra / raffiniert),Öle und Speisefette
+OEL-004,Palmöl / Palmkernöl,Öle und Speisefette
+OEL-005,Haselnussöl / Walnussöl,Öle und Speisefette
+OEL-006,Shortening / Backfett (pflanzlich),Öle und Speisefette
+OEL-007,Fischöl,Öle und Speisefette
+OEL-008,"Kürbiskernöl (steirisch, g.g.A.)",Öle und Speisefette
+OEL-009,"Pflanzenöle (Nuss-, Sesam-, Argan-, Traubenkern-, Walnussöl)",Öle und Speisefette
+PROT-001,Erbsenproteinisolat,Proteine
+PROT-002,Ackerbohnenprotein,Proteine
+PROT-003,Sojaproteinisolat,Proteine
+PROT-004,Reisprotein,Proteine
+PROT-005,Molkenproteinisolat,Proteine
+PROT-006,Weizenkleber (Vital Wheat Gluten),Proteine
+PROT-007,Weizenprotein (texturiert),Proteine
+PROT-008,Lupinenprotein,Proteine
+PROT-009,Kartoffelprotein,Proteine
+PROT-010,Hanfprotein,Proteine
+PROT-011,Kichererbsenmehl/-protein,Proteine
+SAAT-001,Sonnenblumenkerne,Saaten und Ölsaaten
+SAAT-002,Kürbiskerne,Saaten und Ölsaaten
+SAAT-003,Leinsaat braun,Saaten und Ölsaaten
+SAAT-004,Leinsaat gold,Saaten und Ölsaaten
+SAAT-005,Leinsaat geschrotet,Saaten und Ölsaaten
+SAAT-006,"Sesam (ganz, mit/ohne Schale)",Saaten und Ölsaaten
+SAAT-007,Blaumohn,Saaten und Ölsaaten
+SAAT-008,Weißmohn,Saaten und Ölsaaten
+SAAT-009,Chiasaat,Saaten und Ölsaaten
+SAAT-010,Hanfsaat (geschält),Saaten und Ölsaaten
+SAAT-011,Quinoa,Saaten und Ölsaaten
+SAAT-012,Amaranth,Saaten und Ölsaaten
+SAAT-013,Walnusskerne,Saaten und Ölsaaten
+SAAT-014,Haselnusskerne,Saaten und Ölsaaten
+SAAT-015,Pinienkerne,Saaten und Ölsaaten
+SAAT-016,Kokosflocken/-raspel,Saaten und Ölsaaten
+SAAT-017,Erdnüsse,Saaten und Ölsaaten
+SAAT-018,Cashewnüsse,Saaten und Ölsaaten
+SAAT-019,Macadamia,Saaten und Ölsaaten
+SALZ-001,Speisesalz,Salz und Säuerung
+SAUER-001,"Roggensauerteig (aktiv, flüssig/fest)",Sauerteige und Fermente
+SAUER-002,"Roggensauerteig (deaktiviert, Pulver)",Sauerteige und Fermente
+SAUER-003,Weizensauerteig (aktiv),Sauerteige und Fermente
+SAUER-004,"Weizensauerteig (deaktiviert, Pulver)",Sauerteige und Fermente
+SAUER-005,Dinkelsauerteig (deaktiviert),Sauerteige und Fermente
+SAUER-006,Hartweizensauerteig (deaktiviert),Sauerteige und Fermente
+SAUER-007,Teigsäuerungsmittel (ohne Sauerteig),Sauerteige und Fermente
+SAUER-008,Sauerteig-Starterkultur (Saf Levain),Sauerteige und Fermente
+SAUER-009,San-Francisco-Sauerteig (deaktiviert),Sauerteige und Fermente
+SAUER-010,Poolish/Vorteig (deaktiviert),Sauerteige und Fermente
+SAUER-011,Flüssiger Weizensauerteig,Sauerteige und Fermente
+SAUER-012,Natursauerteig / Anstellgut,Sauerteige und Fermente
+SAUER-013,Trockensauerteig / Sauerteigextrakt,Sauerteige und Fermente
+SAURE-001,Zitronensäure (E330) / Zitronensaft,Salz und Säuerung
+SAURE-002,Ascorbinsäure (Vitamin C),Säuren und Säureregulatoren
+SAURE-003,Citronensäure,Säuren und Säureregulatoren
+SAURE-004,Milchsäure,Säuren und Säureregulatoren
+SAURE-005,Essigsäure,Säuren und Säureregulatoren
+SAURE-006,Weinsäure,Säuren und Säureregulatoren
+SAURE-007,Fumarsäure,Säuren und Säureregulatoren
+SAURE-008,Äpfelsäure,Säuren und Säureregulatoren
+SAURE-009,Natriumdiacetat,Säuren und Säureregulatoren
+SAURE-010,Calciumacetat,Säuren und Säureregulatoren
+SAURE-011,Natriumcitrate,Säuren und Säureregulatoren
+SAURE-012,Kaliumcitrate,Säuren und Säureregulatoren
+SAURE-013,Calciumcitrate,Säuren und Säureregulatoren
+SAURE-014,Natriumlactat,Säuren und Säureregulatoren
+SAURE-015,Kaliumlactat,Säuren und Säureregulatoren
+SAURE-016,Calciumlactat,Säuren und Säureregulatoren
+SAURE-017,Natriumphosphat (Mono/Di/Tri),Säuren und Säureregulatoren
+SAURE-018,Kaliumphosphat,Säuren und Säureregulatoren
+SAURE-019,Calciumphosphat (Mono/Di/Tri),Säuren und Säureregulatoren
+SAURE-020,Diphosphate (Natrium/Calcium),Säuren und Säureregulatoren
+SAURE-021,Triphosphate,Säuren und Säureregulatoren
+SAURE-022,Polyphosphate,Säuren und Säureregulatoren
+SAURE-023,Calciumsulfat (Gips),Säuren und Säureregulatoren
+SAURE-024,Calciumcarbonat (Kreide),Säuren und Säureregulatoren
+SAURE-025,Magnesiumcarbonat,Säuren und Säureregulatoren
+SAURE-026,Natriumhydrogencarbonat (Natron),Säuren und Säureregulatoren
+SAURE-027,Natriumcarbonat (Soda),Säuren und Säureregulatoren
+SAURE-028,Kaliumcarbonat (Pottasche),Säuren und Säureregulatoren
+SAURE-029,Kaliumhydrogentartrat (Weinstein),Säuren und Säureregulatoren
+SAURE-030,Saures Natriumaluminiumphosphat (SALP),Säuren und Säureregulatoren
+SAURE-031,Natriumaluminiumsulfat,Säuren und Säureregulatoren
+SAURE-032,Glucono-delta-Lacton (GDL),Säuren und Säureregulatoren
+SAURE-033,Phosphate,Säuren und Säureregulatoren
+SAURE-034,"Natron, Pottasche, Hirschhornsalz",Säuren und Säureregulatoren
+SAURE-035,Natriumhydroxid,Säuren und Säureregulatoren
+SPEZ-001,Glycerin (Glycerol),Spezialzutaten
+SPEZ-002,Propylenglycol,Spezialzutaten
+SPEZ-003,Fondantpulver,Spezialzutaten
+SPEZ-004,Tortengelee,Spezialzutaten
+SPEZ-005,Sahnestandmittel,Spezialzutaten
+SPEZ-006,Kartoffelflocken,Spezialzutaten
+SPEZ-007,"Trockenfrüchte (Rosinen, Cranberries, Aprikosen)",Spezialzutaten
+SPEZ-008,Schwefeldioxid / Sulfite,Spezialzutaten
+SPEZ-009,Glutathion (aus inaktiver Hefe),Spezialzutaten
+SPEZ-010,Trockensauerteig-Granulat,Spezialzutaten
+SPEZ-011,Molasse-Pulver,Spezialzutaten
+SPEZ-012,Säuglingsnahrung,Spezialzutaten
+SPEZ-013,Backmittel (< 10 % des Getreideerzeugnisses),Spezialzutaten
+SPEZ-014,Backmischung,Spezialzutaten
+STAERKE-001,Dextrin (geröstete Stärke),Stärken (modifiziert)
+STAERKE-002,Säurebehandelte Stärke,Stärken (modifiziert)
+STAERKE-003,Alkalisch modifizierte Stärke,Stärken (modifiziert)
+STAERKE-004,Gebleichte Stärke,Stärken (modifiziert)
+STAERKE-005,Oxidierte Stärke,Stärken (modifiziert)
+STAERKE-006,"Enzymbehandelte Stärke (Maltodextrin, Cyclodextrin)",Stärken (modifiziert)
+STAERKE-007,Monostärkephosphat,Stärken (modifiziert)
+STAERKE-008,Distärkephosphat,Stärken (modifiziert)
+STAERKE-009,Phosphatiertes Distärkephosphat,Stärken (modifiziert)
+STAERKE-010,Acetyliertes Distärkephosphat,Stärken (modifiziert)
+STAERKE-011,Stärkeacetat (acetylierte Stärke),Stärken (modifiziert)
+STAERKE-012,Acetyliertes Distärkeadipat,Stärken (modifiziert)
+STAERKE-013,Hydroxypropylstärke,Stärken (modifiziert)
+STAERKE-014,Hydroxypropyldistärkephosphat,Stärken (modifiziert)
+STAERKE-015,Stärkenatriumoctenylsuccinat (OSA),Stärken (modifiziert)
+STAERKE-016,Acetylierte oxidierte Stärke,Stärken (modifiziert)
+STAERKE-017,Stärkealuminiumoctenylsuccinat,Stärken (modifiziert)
+STAERKE-018,Vorverkleisterte Stärke (Pregelatinized),Stärken (modifiziert)
+STAERKE-019,Modifizierte Stärken,Stärken (modifiziert)
+TRENN-001,Siliciumdioxid,Trenn- und Überzugsmittel
+TRENN-002,Calciumsilikat,Trenn- und Überzugsmittel
+TRENN-003,Magnesiumsilikat (Talkum),Trenn- und Überzugsmittel
+TRENN-004,Talkum,Trenn- und Überzugsmittel
+TRENN-005,Dimethylpolysiloxan,Trenn- und Überzugsmittel
+TRENN-006,Trennwachs (pflanzlich),Trenn- und Überzugsmittel
+TRENN-007,Bienenwachs,Trenn- und Überzugsmittel
+TRENN-008,Carnaubawachs,Trenn- und Überzugsmittel
+TRENN-009,Schellack,Trenn- und Überzugsmittel
+TRENN-010,"Brezellauge (Natronlauge, NaOH-Lösung)",Trenn- und Überzugsmittel
+TRENN-011,Jodiertes Speisesalz,Trenn- und Überzugsmittel
+TRENN-012,"Bienenwachs, Carnaubawachs, Schellack",Trenn- und Überzugsmittel
+TRIEB-001,Backpulver (Phosphat / Weinstein),Backtriebmittel
+TRIEB-002,Hirschhornsalz (Ammoniumhydrogencarbonat),Backtriebmittel
+TRIEB-003,Backhefe (Frischhefe / Trockenhefe),Backtriebmittel
+TRIEB-004,Frischhefe (Backhefe),Backtriebmittel
+TRIEB-005,Trockenhefe (Backhefe),Backtriebmittel
+TRIEB-006,Osmotolerante Hefe,Backtriebmittel
+TRIEB-007,Biohefe (Bioreal),Backtriebmittel
+TRIEB-008,Inaktive Hefe (deaktivierte Hefe),Backtriebmittel
+TRIEB-009,Hefeextrakt,Backtriebmittel
+TRIEB-010,Hefenahrung (Yeast Food),Backtriebmittel
+VERBOT-001,Sudan I–IV,Verbotene Stoffe (nur FraudHistory)
+VERBOT-002,Para Red,Verbotene Stoffe (nur FraudHistory)
+VERBOT-003,Rhodamin B,Verbotene Stoffe (nur FraudHistory)
+VERBOT-004,Metanilgelb (Acid Yellow 36),Verbotene Stoffe (nur FraudHistory)
+VERBOT-005,Orange II (Acid Orange 7),Verbotene Stoffe (nur FraudHistory)
+VERBOT-006,Auramin O,Verbotene Stoffe (nur FraudHistory)
+VERBOT-007,"Malachitgrün, Leukomalachitgrün",Verbotene Stoffe (nur FraudHistory)
+VERBOT-008,Melamin,Verbotene Stoffe (nur FraudHistory)
+VERBOT-009,Bleichromat,Verbotene Stoffe (nur FraudHistory)
+WUERZ-001,Balsamico (g.g.A.),Würzmittel
+WUERZ-002,Sojasauce,Würzmittel
+WUERZ-003,Glutamate,Würzmittel
+WUERZ-004,"Guanylate, Inosinate, Ribonucleotide",Würzmittel
+WUERZ-005,Weinessig,Würzmittel
+WUERZ-006,Apfelessig,Würzmittel
+WUERZ-007,"Obstessig (Birne, Beere u. a.)",Würzmittel
+WUERZ-008,Reisessig,Würzmittel
+WUERZ-009,"Sherry-Essig (Jerez, g.U.)",Würzmittel
+WUERZ-010,Aceto Balsamico di Modena g.g.A.,Würzmittel
+WUERZ-011,Aceto Balsamico Tradizionale g.U.,Würzmittel
+WUERZ-012,Kräuter-/Gewürzessig,Würzmittel
+WUERZ-013,Essigessenz,Würzmittel
+WUERZ-014,Balsamico-Creme / -Glasur,Würzmittel
+ZUCK-001,Kristallzucker (Saccharose),Zucker und Süßungsmittel
+ZUCK-002,Puderzucker,Zucker und Süßungsmittel
+ZUCK-003,Invertzucker / Invertzuckersirup,Zucker und Süßungsmittel
+ZUCK-004,Glucosesirup (Stärkesirup),Zucker und Süßungsmittel
+ZUCK-005,Fondant (Fertigfondant),Zucker und Süßungsmittel
+ZUCK-006,Brauner Zucker / Rohrzucker,Zucker und Süßungsmittel
+ZUCK-007,Dextrose (Traubenzucker),Zucker und Süßungsmittel
+ZUCK-008,Fructose (Fruchtzucker),Zucker und Süßungsmittel
+ZUCK-009,Laktose (Milchzucker),Zucker und Süßungsmittel
+ZUCK-010,Maltose,Zucker und Süßungsmittel
+ZUCK-011,Isomaltose/Isomalt,Zucker und Süßungsmittel
+ZUCK-012,Glukosesirup getrocknet,Zucker und Süßungsmittel
+ZUCK-013,Maltodextrin (DE 12–20),Zucker und Süßungsmittel
+ZUCK-014,Melasse (Zuckerrohr/Rübe),Zucker und Süßungsmittel
+ZUCK-015,Karamellzucker (Zuckerkulör),Zucker und Süßungsmittel
+ZUCK-016,Sorbit(ol),Zucker und Süßungsmittel
+ZUCK-017,Mannit(ol),Zucker und Süßungsmittel
+ZUCK-018,Xylit(ol),Zucker und Süßungsmittel
+ZUCK-019,Traubenkonzentrat (Traubenmost),Zucker und Süßungsmittel
+ZUCK-020,Hagelzucker,Zucker und Süßungsmittel
+ZUCK-021,Dattelsirup,Zucker und Süßungsmittel
+ZUCK-022,Kokosblütenzucker,Zucker und Süßungsmittel
+ZUCK-023,Stevia,Zucker und Süßungsmittel
+ZUCK-024,"Süßstoffe (Acesulfam, Aspartam, Sucralose)",Zucker und Süßungsmittel
+ZUCK-025,"Acesulfam-K, Aspartam, Cyclamat, Saccharin, Sucralose",Zucker und Süßungsmittel
+ZUCK-026,Steviolglycoside,Zucker und Süßungsmittel
+ZUCK-027,"Maltit, Lactit, Xylit, Erythrit",Zucker und Süßungsmittel
+ZUS-001,Xanthan (E415),Zusatzstoffe und Hydrokolloide
+ZUS-002,Guarkernmehl (E412),Zusatzstoffe und Hydrokolloide
+ZUS-003,Johannisbrotkernmehl (E410) – als Hydrokolloid,Zusatzstoffe und Hydrokolloide
+ZUS-004,Gellan (E418),Zusatzstoffe und Hydrokolloide
+ZUS-005,Pektin (E440),Zusatzstoffe und Hydrokolloide
+ZUS-006,Gelatine (Schwein / Rind / Fisch),Zusatzstoffe und Hydrokolloide
+ZUS-007,Agar-Agar (E406),Zusatzstoffe und Hydrokolloide
+ZUS-008,Gummi arabicum (E414),Zusatzstoffe und Hydrokolloide
+ZUS-009,Carrageen (Kappa/Iota/Lambda),Zusatzstoffe und Hydrokolloide
+ZUS-010,Verarbeitete Euchema-Algen,Zusatzstoffe und Hydrokolloide
+ZUS-011,Alginsäure,Zusatzstoffe und Hydrokolloide
+ZUS-012,Natriumalginat,Zusatzstoffe und Hydrokolloide
+ZUS-013,Kaliumalginat,Zusatzstoffe und Hydrokolloide
+ZUS-014,Calciumalginat,Zusatzstoffe und Hydrokolloide
+ZUS-015,Ammoniumalginat,Zusatzstoffe und Hydrokolloide
+ZUS-016,Propylenglycolalginat (PGA),Zusatzstoffe und Hydrokolloide
+ZUS-017,Traganth,Zusatzstoffe und Hydrokolloide
+ZUS-018,Karayagummi,Zusatzstoffe und Hydrokolloide
+ZUS-019,Tarakernmehl,Zusatzstoffe und Hydrokolloide
+ZUS-020,Carboxymethylcellulose (CMC),Zusatzstoffe und Hydrokolloide
+ZUS-021,Methylcellulose (MC),Zusatzstoffe und Hydrokolloide
+ZUS-022,Hydroxypropylmethylcellulose (HPMC),Zusatzstoffe und Hydrokolloide
+ZUS-023,Hydroxypropylcellulose (HPC),Zusatzstoffe und Hydrokolloide
+ZUS-024,Hydroxyethylcellulose (HEC),Zusatzstoffe und Hydrokolloide
+ZUS-025,Mikrokristalline Cellulose (MCC),Zusatzstoffe und Hydrokolloide
+ZUS-026,Cellulosepulver,Zusatzstoffe und Hydrokolloide
+ZUS-027,Konjak-Mannan (Glucomannan),Zusatzstoffe und Hydrokolloide
+ZUS-028,Tamarindenkernmehl,Zusatzstoffe und Hydrokolloide
+ZUS-029,Psyllium (Flohsamenschalen),Zusatzstoffe und Hydrokolloide
+ZUS-030,Furcelleran,Zusatzstoffe und Hydrokolloide
+ZUS-031,Curdlan,Zusatzstoffe und Hydrokolloide
+ZUS-032,Bockshornklee-Galactomannan (Fenugreek Gum),Zusatzstoffe und Hydrokolloide
+ZUS-033,Beta-Glucan (Hafer/Gerste),Zusatzstoffe und Hydrokolloide
+ZUS-034,Alginat,Zusatzstoffe und Hydrokolloide
+ZUS-035,Konjak,Zusatzstoffe und Hydrokolloide
+ZUS-036,Cellulose und Celluloseether,Zusatzstoffe und Hydrokolloide
+ZUS-037,"Borsäure, Borax",Zusatzstoffe und Hydrokolloide
