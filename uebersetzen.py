@@ -15,9 +15,17 @@ MELD = BASIS / "daten" / "meldungen.csv"
 DET = BASIS / "daten" / "details.csv"
 CACHE = BASIS / "daten" / "uebersetzung-cache.csv"
 SPRACHEN = ("fr", "nl", "es", "pl", "en")
-FELDER = [("produkt", "produkt_de"), ("grund_voll", "grund_de"), ("weitere", "weitere_de"), ("folgen", "folgen_de"), ("empfehlung", "empfehlung_de")]
+FELDER = [("produkt", "produkt_de"), ("grund_voll", "grund_de"), ("weitere", "weitere_de"), ("folgen", "folgen_de"), ("empfehlung", "empfehlung_de"), ("verpackung", "verpackung_de"), ("lagerung", "lagerung_de")]
 FEST = [(r"\bListerien?\b", "Listerien"), (r"\bSalmonellen?\b", "Salmonellen"), (r"\bnicht deklarierte?[nmrs]?\b", "nicht deklariert"),
-        (r"\bErdnuss(e|en)?\b", "Erdnüsse"), (r"\bSchalentiere\b", "Krebstiere")]
+        (r"\bErdnuss(e|en)?\b", "Erdnüsse"), (r"\bSchalentiere\b", "Krebstiere"),
+        (r"\bÜberholprozess(es)?\b", "Sterilisationsverfahren"), (r"\bAppertisierung\b", "Sterilisation (Konservierung)")]
+
+
+def fest(de):
+    """Fachbegriffe vereinheitlichen; gilt auch für Texte aus dem Speicher (Liste kann wachsen)."""
+    for rx, ers in FEST:
+        de = re.sub(rx, ers, de)
+    return de
 
 
 def schluessel(sp, text):
@@ -95,7 +103,7 @@ def main():
                     print("Fehler:", type(e).__name__, str(e)[:120], file=sys.stderr); continue
                 if neu % 200 == 0:
                     cache_schreiben(cache)
-            de = cache[k]
+            de = fest(cache[k])
             d[ziel] = ("'" + de) if de[:1] in ("=", "+", "-", "@") else de
             fertig += 1
     cache_schreiben(cache)

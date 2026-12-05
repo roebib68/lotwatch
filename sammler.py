@@ -62,6 +62,34 @@ def platzhalter(s):
     return not re.search(r"[A-Za-zÀ-ÿ0-9]{2,}", s or "")
 
 
+def fr_identifikation(ids):
+    """RappelConso identification_produits: GTIN$Charge(n)$Datumsart$von$bis → lesbare Zeilen, nichts weglassen."""
+    zeilen = []
+    for e in ids or []:
+        t = (str(e).split("$") + ["", "", "", "", ""])[:5]
+        teile = []
+        if t[0].strip(): teile.append("GTIN/EAN " + t[0].strip())
+        if t[1].strip(): teile.append("Charge: " + re.sub(r"\s{2,}", ", ", t[1].strip()))
+        d = " – ".join(x for x in (t[3].strip(), t[4].strip()) if x)
+        if t[2].strip() and t[2].strip() != "non concerné": teile.append(t[2].strip() + (": " + d if d else ""))
+        elif d: teile.append("Datum: " + d)
+        elif t[2].strip() == "non concerné": teile.append("Datum: nicht zutreffend (laut Quelle)")
+        if teile: zeilen.append(" · ".join(teile))
+    return " | ".join(zeilen)
+
+
+def uk_chargen(prods):
+    """FSA productDetails: Name, Packungsgröße und jede batchDescription mit allen Feldern."""
+    zeilen = []
+    for pr in prods or []:
+        kopf = " · ".join(str(pr.get(k)) for k in ("productName", "packSize", "productCategory") if pr.get(k))
+        for b in pr.get("batchDescription") or [{}]:
+            if isinstance(b, dict):
+                teile = [f"{k}: {v}" for k, v in b.items() if not k.startswith("@") and v]
+                zeilen.append(" · ".join(x for x in (kopf, " · ".join(teile)) if x))
+    return " | ".join(z for z in zeilen if z)
+
+
 # ---------- Quellen ----------
 def q_rasff(seit):
     """EU-Schnellwarnsystem RASFF über die amtliche iRASFF-API (CC BY 4.0). Doppelpunkte im Datum NICHT kodieren."""
@@ -128,6 +156,10 @@ def q_fr(seit):
                                           weitere=" ".join(x for x in (r.get("description_complementaire_risque"), r.get("informations_complementaires_publiques"), r.get("informations_complementaires")) if x),
                                           folgen=" ".join(x for x in (r.get("risques_encourus"), r.get("preconisations_sanitaires")) if x),
                                           empfehlung=" ".join(x for x in (r.get("conduites_a_tenir_par_le_consommateur"), r.get("modalites_de_compensation")) if x),
+                                          charge_voll=fr_identifikation(r.get("identification_produits")),
+                                          lagerung=r.get("temperature_conservation") or "", kennzeichen=r.get("marque_salubrite") or "",
+                                          rueckrufart=r.get("nature_juridique_rappel") or "",
+                                          dokumente=" ".join(x for x in (r.get("lien_vers_affichette_pdf"), r.get("lien_vers_la_liste_des_produits"), r.get("lien_vers_la_liste_des_distributeurs")) if x and x.startswith("https://rappel.conso.gouv.fr/")),
                                           kontakt=r.get("numero_contact") or "", zeitraum=" – ".join(x for x in (r.get("date_debut_commercialisation"), r.get("date_date_fin_commercialisation")) if x)),
                             quellenvermerk="RappelConso (DGCCRF, Frankreich), Licence Ouverte 2.0, data.economie.gouv.fr; gekürzt und eingeordnet von LotWatch"))
         offset += 100
@@ -153,7 +185,7 @@ def q_uk(seit):
                         original_titel=kurz(titel, 200), _kategorie="",
                         _details=dict(produkt_voll=", ".join(p.get("productName", "") for p in prods if p.get("productName")),
                                       verpackung=", ".join(str(p.get("packSize", "")) for p in prods if p.get("packSize")),
-                                      grund_voll=titel, folgen=prob, hersteller_voll=(it.get("reportingBusiness") or {}).get("commonName", "")),
+                                      charge_voll=uk_chargen(prods), grund_voll=titel, folgen=prob, hersteller_voll=(it.get("reportingBusiness") or {}).get("commonName", "")),
                         quellenvermerk="Food Standards Agency, Open Government Licence v3.0, data.food.gov.uk; gekürzt und eingeordnet von LotWatch"))
     return aus
 
@@ -216,7 +248,8 @@ def sicher_url(u):
 DETAILS = BASIS / "daten" / "details.csv"
 DETAIL_FELDER = ["id", "produkt_voll", "verpackung", "haendler", "regionen", "zeitraum", "charge_voll", "hersteller_voll",
                  "grund_voll", "weitere", "folgen", "empfehlung", "kontakt",
-                 "produkt_de", "grund_de", "weitere_de", "folgen_de", "empfehlung_de"]  # *_de füllt uebersetzen.py
+                 "lagerung", "kennzeichen", "rueckrufart", "dokumente", "anfrage",
+                 "produkt_de", "grund_de", "weitere_de", "folgen_de", "empfehlung_de", "verpackung_de", "lagerung_de"]  # *_de füllt uebersetzen.py
 
 
 def details_lesen():
@@ -274,9 +307,9 @@ def main():
                 continue
             seen.add(mid)
             kat = m.pop("_kategorie", "")
-            det = {k: formel_schutz(kurz(v, 1500)) for k, v in (m.pop("_details", None) or {}).items() if v}
+            det = {k: formel_schutz(v.strip()[:4000] if k == "charge_voll" else kurz(v, 3000)) for k, v in (m.pop("_details", None) or {}).items() if v}
             det.setdefault("grund_voll", formel_schutz(m.get("grund_text", "")))
-            details[mid] = det
+            details[mid] = {**{k: v for k, v in details.get(mid, {}).items() if k.endswith("_de") or k == "anfrage"}, **det}  # Übersetzung und Anfragevermerk behalten
             einordnung.einordnen(m, kat, m.get("grund_text", ""), mid)  # nie die Produktkategorie als Grund lesen
             m.setdefault("produkt_de", "")
             alt = bestand.get(mid)
