@@ -215,7 +215,8 @@ def sicher_url(u):
 
 DETAILS = BASIS / "daten" / "details.csv"
 DETAIL_FELDER = ["id", "produkt_voll", "verpackung", "haendler", "regionen", "zeitraum", "charge_voll", "hersteller_voll",
-                 "grund_voll", "weitere", "folgen", "empfehlung", "kontakt"]
+                 "grund_voll", "weitere", "folgen", "empfehlung", "kontakt",
+                 "produkt_de", "grund_de", "weitere_de", "folgen_de", "empfehlung_de"]  # *_de füllt uebersetzen.py
 
 
 def details_lesen():
