@@ -122,6 +122,13 @@ def q_fr(seit):
                             grund_text=kurz(gtext, 300), betroffene_regionen="FR", sprache="fr",
                             original_titel=kurz(f"{r.get('marque_produit') or ''}: {produkt} – {r.get('motif_rappel') or ''}", 200),
                             _kategorie=r.get("sous_categorie_produit") or "",
+                            _details=dict(produkt_voll=" ".join(x for x in (r.get("marque_produit"), r.get("libelle"), produkt) if x),
+                                          verpackung=r.get("conditionnements") or "", haendler=r.get("distributeurs") or "",
+                                          regionen=r.get("zone_geographique_de_vente") or "", grund_voll=r.get("motif_rappel") or "",
+                                          weitere=" ".join(x for x in (r.get("description_complementaire_risque"), r.get("informations_complementaires_publiques"), r.get("informations_complementaires")) if x),
+                                          folgen=" ".join(x for x in (r.get("risques_encourus"), r.get("preconisations_sanitaires")) if x),
+                                          empfehlung=" ".join(x for x in (r.get("conduites_a_tenir_par_le_consommateur"), r.get("modalites_de_compensation")) if x),
+                                          kontakt=r.get("numero_contact") or "", zeitraum=" – ".join(x for x in (r.get("date_debut_commercialisation"), r.get("date_date_fin_commercialisation")) if x)),
                             quellenvermerk="RappelConso (DGCCRF, Frankreich), Licence Ouverte 2.0, data.economie.gouv.fr; gekürzt und eingeordnet von LotWatch"))
         offset += 100
         if offset >= d.get("total_count", 0) or offset >= 10000:
@@ -144,6 +151,9 @@ def q_uk(seit):
                         quelle_url=it.get("alertURL", ""), link=it.get("alertURL", ""), produkt=kurz(produkt, 160), produktgruppe="",
                         hersteller="", los=los, mhd="", grund_text=kurz(titel + " – " + prob, 300), betroffene_regionen="GB", sprache="en",
                         original_titel=kurz(titel, 200), _kategorie="",
+                        _details=dict(produkt_voll=", ".join(p.get("productName", "") for p in prods if p.get("productName")),
+                                      verpackung=", ".join(str(p.get("packSize", "")) for p in prods if p.get("packSize")),
+                                      grund_voll=titel, folgen=prob, hersteller_voll=(it.get("reportingBusiness") or {}).get("commonName", "")),
                         quellenvermerk="Food Standards Agency, Open Government Licence v3.0, data.food.gov.uk; gekürzt und eingeordnet von LotWatch"))
     return aus
 
@@ -163,6 +173,11 @@ def q_us(seit):
                             los=kurz(r.get("code_info"), 120), mhd="", grund_text=kurz(r.get("reason_for_recall"), 300),
                             betroffene_regionen="US", sprache="en",
                             original_titel=kurz(f"{r.get('recalling_firm', '')}: {r.get('reason_for_recall', '')}", 200), _kategorie="",
+                            _details=dict(produkt_voll=r.get("product_description") or "", verpackung=r.get("product_quantity") or "",
+                                          grund_voll=r.get("reason_for_recall") or "", regionen=r.get("distribution_pattern") or "",
+                                          charge_voll=" ".join(x for x in (r.get("code_info"), r.get("more_code_info")) if x),
+                                          kontakt=", ".join(x for x in (r.get("recalling_firm"), r.get("address_1"), r.get("city"), r.get("state"), r.get("country")) if x),
+                                          weitere=f"Klasse {r.get('classification', '')}, {r.get('voluntary_mandated', '')}".strip(", ")),
                             quellenvermerk="U.S. FDA openFDA Food Enforcement Reports, CC0 1.0; gekürzt und eingeordnet von LotWatch"))
         skip += 1000
         if skip >= d["meta"]["results"]["total"] or skip >= 25000:
@@ -198,6 +213,29 @@ def sicher_url(u):
     return p.scheme == "https" and any(p.hostname == d or (p.hostname or "").endswith("." + d) for d in ERLAUBTE_DOMAINS)
 
 
+DETAILS = BASIS / "daten" / "details.csv"
+DETAIL_FELDER = ["id", "produkt_voll", "verpackung", "haendler", "regionen", "zeitraum", "charge_voll", "hersteller_voll",
+                 "grund_voll", "weitere", "folgen", "empfehlung", "kontakt"]
+
+
+def details_lesen():
+    if not DETAILS.exists():
+        return {}
+    with DETAILS.open(encoding="utf-8", newline="") as f:
+        return {z["id"]: {k: v for k, v in z.items() if k != "id" and v} for z in csv.DictReader(f)}
+
+
+def details_schreiben(details):
+    """Ganze Datei neu schreiben (Details sind Zusatztext, keine Meldungshistorie); sortiert für kleine Git-Diffs."""
+    tmp = DETAILS.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=DETAIL_FELDER, quoting=csv.QUOTE_ALL, lineterminator="\n", extrasaction="ignore")
+        w.writeheader()
+        for i in sorted(details):
+            w.writerow({"id": i, **details[i]})
+    tmp.replace(DETAILS)
+
+
 def formel_schutz(v):
     v = str(v or "").replace("\r", " ").replace("\n", " ")
     return "'" + v if v[:1] in ("=", "+", "-", "@") else v
@@ -217,6 +255,7 @@ def main():
     # Länderquellen: schon gespeicherte Detailseiten nicht erneut abrufen (kurze tägliche Läufe, Nachholen in Schritten)
     quellen_eu.UEBERSPRINGEN.update(z["original_id"] for z in bestand.values() if z.get("quelle") in quellen_eu.QUELLEN_EU)
     neu, protokoll = [], []
+    details = details_lesen()
     for name, fn in QUELLEN.items():
         if a.nur and name not in a.nur.split(","):
             continue
@@ -234,6 +273,9 @@ def main():
                 continue
             seen.add(mid)
             kat = m.pop("_kategorie", "")
+            det = {k: formel_schutz(kurz(v, 1500)) for k, v in (m.pop("_details", None) or {}).items() if v}
+            det.setdefault("grund_voll", formel_schutz(m.get("grund_text", "")))
+            details[mid] = det
             einordnung.einordnen(m, kat, m.get("grund_text", ""), mid)  # nie die Produktkategorie als Grund lesen
             m.setdefault("produkt_de", "")
             alt = bestand.get(mid)
@@ -260,7 +302,8 @@ def main():
         if pk:
             w.writerow(["lauf_utc", "quelle", "status", "gefunden", "neu", "aktualisiert", "verworfen"])
         w.writerows(protokoll)
-    print(f"geschrieben: {len(neu)} Zeilen → {DATEI}")
+    details_schreiben(details)
+    print(f"geschrieben: {len(neu)} Zeilen → {DATEI}; Details: {len(details)}")
     return 1 if protokoll and all(p[2] != "ok" for p in protokoll) else 0
 
 
