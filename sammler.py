@@ -5,7 +5,8 @@ Meldungen an daten/meldungen.csv an (nie löschen). Einordnung (Rohstoff / Frisc
 Rohstoff der Alatik-Datenbank) in einordnung.py; geprüfte Urteile in daten/pruefung.csv gehen vor.
 
 Quellen: EU RASFF (CC BY 4.0), RappelConso FR (Licence Ouverte 2.0), UK FSA (OGL v3.0), U.S. FDA openFDA (CC0),
-Kanada CFIA (OGL – Canada). Details: quellen.csv.
+Kanada CFIA (OGL – Canada), dazu über quellen_eu.py NVWA NL (CC0), AESAN ES, FSAI IE (Weiterverwendung mit
+Quellenangabe), GIS PL (CC BY-SA 4.0). Details: quellen.csv.
 Aufruf:  python sammler.py [--tage 365]
 Nur Standardbibliothek, damit es ohne Installation in GitHub Actions läuft.
 """
@@ -13,6 +14,7 @@ import argparse, csv, datetime as dt, hashlib, json, pathlib, re, sys, time
 import urllib.parse, urllib.request
 
 import einordnung
+import quellen_eu
 
 BASIS = pathlib.Path(__file__).resolve().parent
 DATEI = BASIS / "daten" / "meldungen.csv"
@@ -25,7 +27,7 @@ FELDER = ["id", "version", "vorgang_id", "status", "erfasst_am", "veroeffentlich
 INHALT = ["veroeffentlicht_am", "link", "art", "produkt", "produkt_de", "hersteller", "los", "mhd", "grund_text", "grund",
           "erreger_stoff", "typ", "rohstoff_id", "ursache_rohstoff"]  # Änderung in diesen Feldern = neue Version
 ERLAUBTE_DOMAINS = ("rappel.conso.gouv.fr", "data.economie.gouv.fr", "alerts.food.gov.uk", "food.gov.uk", "api.fda.gov",
-                    "recalls-rappels.canada.ca", "api.datalake.sante.service.ec.europa.eu", "webgate.ec.europa.eu")
+                    "recalls-rappels.canada.ca", "api.datalake.sante.service.ec.europa.eu", "webgate.ec.europa.eu") + quellen_eu.ERLAUBTE_DOMAINS_EU
 
 
 def holen(url, versuche=3):
@@ -185,7 +187,7 @@ def q_ca(seit):
     return aus
 
 
-QUELLEN = {"eu_rasff": q_rasff, "fr_rappelconso": q_fr, "uk_fsa": q_uk, "us_openfda": q_us, "ca_recalls": q_ca}
+QUELLEN = {"eu_rasff": q_rasff, "fr_rappelconso": q_fr, "uk_fsa": q_uk, "us_openfda": q_us, "ca_recalls": q_ca, **quellen_eu.QUELLEN_EU}
 
 
 # ---------- Speichern (nur anhängen) ----------
@@ -212,6 +214,8 @@ def main():
         with DATEI.open(encoding="utf-8", newline="") as f:
             for z in csv.DictReader(f):
                 bestand[z["id"]] = z
+    # Länderquellen: schon gespeicherte Detailseiten nicht erneut abrufen (kurze tägliche Läufe, Nachholen in Schritten)
+    quellen_eu.UEBERSPRINGEN.update(z["original_id"] for z in bestand.values() if z.get("quelle") in quellen_eu.QUELLEN_EU)
     neu, protokoll = [], []
     for name, fn in QUELLEN.items():
         if a.nur and name not in a.nur.split(","):

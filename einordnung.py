@@ -125,6 +125,14 @@ FERTIG = re.compile(
     r"doraditas|flakes(?! d.avoine)|\bcereal\b|\btray\b|bagel|tortilla|pretzel|cracker|wafer|tart\b|crumble|"
     r"cheesecake|framboisier|[ée]clair|macaron|madeleine|flapjack|brownie|waffle|gaufre|pancake|mix\b|m[ée]lange (de|pour) (g[âa]teau|cr[eê]pe|pain)",
     re.I)
+# Fertigprodukt-Wörter NL/ES/PL (Ergänzung 05.12.2026)
+FERTIG_EU = re.compile(
+    r"gevuld|puree|stamppot|pudding|vlaai|\breep\b|schnitzel|\bworst|salame|spies|roulade|porridge|\bijs\b|\bsoep|\bsaus\b|"
+    r"helado|postre|galleta|\bsalsa|confitura|\bqueso|cereales|f[óo]rmula|gominola|pandoro|batido|complemento|tostadas|salchich|"
+    r"crema de|foie|yogur|surimi|preparaci[óo]n|bloc de|\bmix\b|"
+    r"bigos|\bsos\b|lody|jogurt|herbatnik|\bwoda\b|nap[óo]j|przek[ąa]sk|makaron|kie[łl]bas|\bser\b|\bsera\b|filet|metka|tatar|"
+    r"suplement|mleka pocz|niemowl|hummus|houmous|\bbrek\b|kit\b|noodles?|ramen|gummies|jelly|sea moss|\bgel\b|mayo|kaas|hachee|capri-sun|broth|\bmaliny mro",
+    re.I)
 # Frischware: Fleisch, Fisch, Meeresfrüchte, frisches Obst und Gemüse
 FRISCH = re.compile(
     r"\bviande|hach[ée]|\bsteak|\bboeuf|\bbœuf|\bbeef\b|\bveau\b|\bporc\b|\bpork\b|poulet|chicken|volaille|poultry|dinde|turkey|canard|duck|"
@@ -159,6 +167,20 @@ GRUND = [
     ("qualitaet", r"quality|qualit[ée]|organoleptic|organoleptique|{poor or insufficient controls}|{composition}|spoil|alt[ée]r|"
                   r"gonfl|swollen|leak|fuite|{packaging"),
 ]
+# Ergänzung 05.12.2026 für die Länderquellen NL (NVWA), ES (AESAN), IE (FSAI), PL (GIS); aus 394 echten Meldungen abgeleitet
+GRUND_EU = {
+    "krankheitserreger": r"(?<!cereulide )(?<!cereulida )bacteri|bakteri|ziekmakend|rauwe kip|onvoldoende gegaard",
+    "kontaminant": r"cereul|ochratoks|aflatoks|mykotoks|mikotoks|toksyn|akryl|acrilam|pleś|moho\b|cianh|cyjan|nikotyn|rtęć|ołów|kadm",
+    "rueckstand": r"pestycyd|plaguicid|bestrijdingsmiddel|pozostałoś|chlorpiryf|tetrametr|óxido de etileno",
+    "allergen": r"alerg|no declarad|niezadeklarowan|niet (op het etiket|vermeld)|niet in het nederlands .{0,40}allerg|alergenu|allergenen",
+    "fremdkoerper": r"vidrio|cristal|cuerpos? extra|fragmentos? de|plástico|alumini|astillas|madera|molde|metaal|szkł|plastik|"
+                    r"vreemde (voorwerpen|deeltjes|stoffen)|stukjes|rubber|larv|\bowad|insecto|kunststof|kamień|piedra|ciała obce",
+    "gesundheitsschaedlich": r"melaton|sibutram|psychoaktyw|medicinal product|not permitted|niet toegestaan|no autorizad|niedozwolon|"
+                             r"unregistered|niet geregistreerd|asfixia|choking|verstikk|zadław|elevado contenido",
+    "kennzeichnung": r"houdbaarheidsdatum|etiket|etiquet|oznakowan|etykie|use-by|best-before|caducidad|data ważności|verkeerde datum",
+    "qualitaet": r"organolept|zmiany sensor|bederf|gisting|fermentac",
+}
+GRUND = [(g, rx + "|" + GRUND_EU[g] if g in GRUND_EU else rx) for g, rx in GRUND]
 GRUND = [(g, re.compile(rx, re.I)) for g, rx in GRUND]
 
 # Erreger/Stoff → deutsch
@@ -177,11 +199,25 @@ STOFF = [
     ("Glas", r"glass|verre|\bglas\b"), ("Metall", r"metal|m[ée]tal"), ("Kunststoff", r"plastic|plastique|kunststoff"),
     ("Steine", r"stone|pierre|caillou"), ("Insekten", r"insect"), ("Nicht zugelassener Farbstoff", r"sudan|unauthori[sz]ed colou?r|colorant non"),
 ]
+STOFF_EU = {"Ochratoxin A": r"ochratoks", "Aflatoxine": r"aflatoks", "Blausäure": r"cianh|cyjan", "Schimmel": r"pleś|moho\b",
+            "Pestizidrückstände": r"pestycyd|plaguicid|bestrijdingsmiddel|chlorpiryf|tetrametr", "Glas": r"vidrio|cristal|szkł",
+            "Metall": r"metaal|alumini", "Kunststoff": r"plástico|plastik|kunststof\b", "Insekten": r"larv|\bowad|insecto", "Pyrrolizidinalkaloide": r"pirolizyd",
+            "Ethylenoxid": r"óxido de etileno|tlenek etylenu"}
+STOFF = [(n, rx + "|" + STOFF_EU[n] if n in STOFF_EU else rx) for n, rx in STOFF]
+STOFF += [("Acrylamid", r"acrylamid|akryl|acrilam"), ("Cereulid (Bacillus cereus)", r"cereul"), ("Melatonin", r"melaton"),
+          ("Sibutramin", r"sibutram"), ("Opiumalkaloide", r"opium|morfin|morphin"), ("Sildenafil", r"sildenaf")]
 STOFF = [(n, re.compile(rx, re.I)) for n, rx in STOFF]
 ALLERGENE = [("Milch", r"\bmilk\b|\blait\b|lactose|dairy"), ("Gluten/Weizen", r"gluten|wheat|\bbl[ée]\b"), ("Sesam", r"s[ée]sam"),
              ("Erdnuss", r"peanut|arachide"), ("Schalenfrüchte", r"tree nut|fruits? [àa] coque|almond|hazelnut|walnut|cashew|pecan|pistach|amande|noisette"),
              ("Soja", r"\bsoy|soja"), ("Ei", r"\begg|\b(o|œ)uf"), ("Senf", r"mustard|moutarde"), ("Sellerie", r"celer|c[ée]leri"),
              ("Fisch", r"\bfish|poisson"), ("Krebstiere", r"crustac|shrimp|crevette"), ("Lupine", r"lupin")]
+ALLERGENE_EU = {"Milch": r"\bleche\b|lactosa|\bmelk\b|mleko|mleka|\bzuivel", "Gluten/Weizen": r"trigo|tarwe|pszen",
+                "Sesam": r"sezam", "Erdnuss": r"cacahu|pinda|arachid|orzeszk", "Schalenfrüchte": r"nuec|nuez|almendra|avellana|anacardo|"
+                r"macadamia|\bnoten\b|amandel|hazelno|orzech|migdał", "Soja": r"sojow", "Ei": r"huevo|\beieren\b|\bei\b|\bjaj",
+                "Senf": r"mostaza|mosterd|gorczyc", "Sellerie": r"\bapio\b|selderij|seler", "Fisch": r"pescado|\bvis\b|\bryb",
+                "Krebstiere": r"crustáceo|gamba|garnal|skorupiak", "Lupine": r"altramuz"}
+ALLERGENE = [(n, rx + "|" + ALLERGENE_EU[n] if n in ALLERGENE_EU else rx) for n, rx in ALLERGENE]
+ALLERGENE += [("Sulfite", r"sulfit|sulphit|sulphur dioxide|siarczyn|sulfiet")]
 ALLERGENE = [(n, re.compile(rx, re.I)) for n, rx in ALLERGENE]
 
 
@@ -239,12 +275,12 @@ def stoff_finden(text, grund):
     return "|".join(dict.fromkeys(n for n, rx in STOFF if rx.search(t) and not n.startswith("Sulfite")))
 
 
-def typ_finden(produkt, kategorie, rohstoff_id, rohstoff_name):
+def typ_finden(produkt, kategorie, rohstoff_id, rohstoff_name, eu=False):
     p = (produkt or "").lower()
     k = (kategorie or "").lower()
-    if re.search(r"animaux|pet ?food|animal feed|\bfeed\b|futter|pour (chiens?|chats?)|for (dogs?|cats?)", k + " " + p):
+    if re.search(r"animaux|pet ?food|animal feed|\bfeed\b|futter|pour (chiens?|chats?)|for (dogs?|cats?)|tableware|microwave use", k + " " + p):
         return "raus"
-    fertig = bool(FERTIG.search(p)) or bool(re.search(r"plats? pr[ée]par|prepared dish|confectionery|\bices\b|dietetic|alcoholic|"
+    fertig = bool(FERTIG.search(p)) or (eu and bool(FERTIG_EU.search(p))) or bool(re.search(r"plats? pr[ée]par|prepared dish|confectionery|\bices\b|dietetic|alcoholic|"
                                                        r"non-alcoholic|beverage|boisson|soups|aliments pour b[ée]b[ée]s|snack", k))
     frisch = bool(FRISCH.search(p)) or bool(re.search(r"viandes|meat|poultry|p[êe]che|fish|crustacean|bivalve|cephalopod|gast[ée]ropode", k))
     getrocknet = bool(re.search(r"dried|s[ée]ch|sec\b|secs\b|getrocknet|deshydrat|powder|poudre|pulver|ground|moulu", p))
@@ -279,7 +315,8 @@ def einordnen(m, kategorie="", grund_text="", geprueft_id=None):
     stoff = stoff_finden(grund_text, grund)
     # USA/GB/CA haben keine Produktkategorie und lange Beschreibungen mit Zutatenlisten: nur den Namensanfang lesen
     rid, rname = rohstoff_finden(m.get("produkt", ""), 32 if m.get("quelle") in ("us_openfda", "uk_fsa", "ca_recalls") else 90)
-    typ = typ_finden(m.get("produkt", ""), kategorie, rid, rname)
+    typ = typ_finden(m.get("produkt", ""), kategorie, rid, rname,
+                     eu=m.get("quelle") in ("nl_nvwa", "es_aesan", "ie_fsai", "pl_gis"))  # FERTIG_EU nur für die Länderquellen
     if typ not in ("rohstoff",):
         rid_u, rname_u = (None, "")
         # Zutat als Ursache, wenn der Grundtext sie nennt (z. B. „Aflatoxine in Pistazien“)
