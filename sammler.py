@@ -150,7 +150,7 @@ def q_fr(seit):
                             grund_text=kurz(gtext, 300), betroffene_regionen="FR", sprache="fr",
                             original_titel=kurz(f"{r.get('marque_produit') or ''}: {produkt} – {r.get('motif_rappel') or ''}", 200),
                             _kategorie=r.get("sous_categorie_produit") or "",
-                            _details=dict(produkt_voll=" ".join(x for x in (r.get("marque_produit"), r.get("libelle"), produkt) if x),
+                            _details=dict(produkt_voll=" – ".join(dict.fromkeys(x.strip() for x in (r.get("marque_produit"), r.get("libelle"), produkt) if x and x.strip())),
                                           verpackung=r.get("conditionnements") or "", haendler=r.get("distributeurs") or "",
                                           regionen=r.get("zone_geographique_de_vente") or "", grund_voll=r.get("motif_rappel") or "",
                                           weitere=" ".join(x for x in (r.get("description_complementaire_risque"), r.get("informations_complementaires_publiques"), r.get("informations_complementaires")) if x),
