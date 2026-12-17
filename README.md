@@ -1,5 +1,7 @@
 # LotWatch
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=food-recalls)
+
 **DE:** Lebensmittelrückrufe, Warnungen und Risikobewertungen aus frei lizenzierten Originalquellen, täglich gesammelt. Ein Projekt von [Alatik](https://alatik.de).
 **EN:** Food recalls, alerts and risk assessments from openly licensed original sources, collected daily. A project by [Alatik](https://alatik.de).
 
