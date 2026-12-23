@@ -1,7 +1,23 @@
 # LotWatch
 
-**DE:** Lebensmittelrückrufe, Warnungen und Risikobewertungen aus frei lizenzierten Originalquellen, täglich gesammelt. Ein Projekt von [Alatik](https://alatik.de).
-**EN:** Food recalls, alerts and risk assessments from openly licensed original sources, collected daily. A project by [Alatik](https://alatik.de).
+**Welche Zutat fällt gerade auf?** LotWatch sammelt täglich Rückrufe und Warnungen zu Lebensmitteln aus amtlichen Originalquellen und ordnet sie dem Rohstoff zu. Für alle, die Zutaten einkaufen oder Produkte entwickeln.
+
+➡️ **Ansehen: [lotwatch.de](https://lotwatch.de)**
+
+![Startseite von LotWatch mit Filtern und Liste der Meldungen](docs/lotwatch.png)
+
+| | |
+|---|---|
+| Meldungen | 9.823 (Veröffentlichung 04.12.2025 bis 22.12.2026, gezählt am 23.12.2026) |
+| Quellen | 9 amtliche Stellen: EU (RASFF), Frankreich, USA, Kanada, Großbritannien, Irland, Niederlande, Spanien, Polen |
+| Aktualität | jeden Tag automatisch über GitHub Actions |
+| Technik | Python, nur Standardbibliothek, Daten als CSV |
+
+**Was Sie davon haben:** Rohstoff statt Markenname. Eine Meldung zu Sesam aus einem Land steht neben den anderen Meldungen zu Sesam, mit Grund und Link zum Original.
+
+Ein Projekt von Robert Rößler, Lebensmitteltechnologe, [Alatik](https://alatik.de). Etiketten gegen Spezifikationen prüfen: [QUINTO](https://zackto.de/quinto/).
+
+**In English:** LotWatch collects food recalls and alerts from nine official sources every day and links them to the ingredient concerned. See [lotwatch.de](https://lotwatch.de). Details below in German and English.
 
 ## Daten / Data
 - `daten/meldungen.csv` – alle Meldungen, UTF-8, Komma, alle Felder in Anführungszeichen. Es wird nur angehängt: Änderungen erscheinen als neue Zeile mit höherer `version`. / Append-only; changes appear as a new row with a higher `version`.
@@ -20,3 +36,8 @@ Keine Gewähr für Vollständigkeit und Richtigkeit. Diese Sammlung ersetzt kein
 
 ## Lauf / Run
 `python sammler.py --tage 365` (nur Python-Standardbibliothek / standard library only). GitHub Actions: täglich die letzten 14 Tage, siehe `.github/workflows/sammeln.yml`. Bestand bis 04.12.2026 im alten Schema: `daten/meldungen-bis-26-12-04-altes-schema.csv`.
+
+## Nutzung des Quelltexts / Use of the code
+Der Quelltext ist zum Ansehen veröffentlicht, eine freie Lizenz ist damit nicht verbunden. Anfragen gern über [alatik.de](https://alatik.de). Für die Daten gelten die oben genannten Lizenzen der Quellen. / The code is published for viewing, no open source licence is granted. The data remain under the source licences listed above.
+
+[Impressum](https://alatik.de/impressum.html)
