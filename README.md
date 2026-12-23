@@ -15,7 +15,9 @@
 
 **Was Sie davon haben:** Rohstoff statt Markenname. Eine Meldung zu Sesam aus einem Land steht neben den anderen Meldungen zu Sesam, mit Grund und Link zum Original.
 
-Ein Projekt von Robert Rößler, Lebensmitteltechnologe, [Alatik](https://alatik.de). Etiketten gegen Spezifikationen prüfen: [QUINTO](https://zackto.de/quinto/).
+Ein Projekt von Robert Rößler, Lebensmitteltechnologe, [Alatik](https://alatik.de). Mehr davon: [GitHub-Profil](https://github.com/roebib68).
+
+**Auch von mir: [QUINTO](https://zackto.de/quinto/)** findet Fehler in Spezifikationen, Lieferanten-Datenblättern und Etiketten, bevor gedruckt wird. Geprüft werden Zutaten, alle 14 Allergengruppen, Nährwerte, Vitamine, Pflichtangaben und Werbeaussagen, dazu Berichte, KI-Texte und Lebensläufe. Bis zu zehn Etiketten sind kostenlos.
 
 **In English:** LotWatch collects food recalls and alerts from nine official sources every day and links them to the ingredient concerned. See [lotwatch.de](https://lotwatch.de). Details below in German and English.
 
