@@ -37,7 +37,7 @@ Europäische Kommission, RASFF – CC BY 4.0 · RappelConso (DGCCRF, FR) – Lic
 Keine Gewähr für Vollständigkeit und Richtigkeit. Diese Sammlung ersetzt keine amtliche Warnung. / No warranty of completeness or accuracy. This collection does not replace official warnings.
 
 ## Lauf / Run
-`python sammler.py --tage 365` (nur Python-Standardbibliothek / standard library only). GitHub Actions: täglich die letzten 14 Tage, siehe `.github/workflows/sammeln.yml`. Bestand bis 04.12.2026 im alten Schema: `daten/meldungen-bis-26-12-04-altes-schema.csv`.
+`python sammler.py --tage 365` (nur Python-Standardbibliothek / standard library only). GitHub Actions: täglich die letzten 14 Tage, siehe `.github/workflows/sammeln.yml`. Nach einer Regeländerung in `einordnung.py`: `python test_einordnung.py`, dann `python neu_einordnen.py --schreiben` (hängt korrigierte Zeilen mit höherer `version` an). Bestand bis 04.12.2026 im alten Schema: `daten/meldungen-bis-26-12-04-altes-schema.csv`.
 
 ## Nutzung des Quelltexts / Use of the code
 Der Quelltext ist zum Ansehen veröffentlicht, eine freie Lizenz ist damit nicht verbunden. Anfragen gern über [alatik.de](https://alatik.de). Für die Daten gelten die oben genannten Lizenzen der Quellen. / The code is published for viewing, no open source licence is granted. The data remain under the source licences listed above.

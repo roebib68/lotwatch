@@ -1,4 +1,4 @@
-"""LotWatch – Einordnung einer Meldung (Stand 05.12.2026).
+"""LotWatch – Einordnung einer Meldung (Stand 24.12.2026).
 
 Trennt sauber:
 - typ:   rohstoff (Zutat, wie Bäckereien und Hersteller sie einkaufen) | frisch (Fleisch, Fisch, Obst, Gemüse)
@@ -54,12 +54,17 @@ ROH = [
     ("ZUCK-004", "Glucosesirup", r"glucose syrup|sirop de glucose|glukosesirup"),
     ("ZUCK-001", "Zucker", r"\bsucre\b|\bsugar\b|\bzucker\b|\bcukier\b|az[uú]car"),
     (None, "Pfeilwurzelmehl", r"arrowroot"),
-    ("MEHL-014", "Weizenvollkornmehl", r"whole ?wheat flour|farine compl[eè]te|vollkornmehl"),
-    ("MEHL-004", "Roggenmehl", r"rye flour|farine de seigle|roggenmehl"),
-    ("MEHL-005", "Reismehl", r"rice flour|farine de riz|reismehl"),
-    ("MEHL-006", "Buchweizenmehl", r"buckwheat|sarrasin|buchweizen"),
+    # Mehl: jede Art nennt ihren Rohstoff selbst, Weizenmehl nur, wenn Weizen dasteht (24.12.2026). Mehl ohne erkannte Art: letzte Zeile.
+    ("MEHL-006", "Buchweizenmehl", r"buckwheat|sarrasin|buchweizen|farine de bl[ée] noir|trigo sarraceno"),
+    ("MEHL-014", "Weizenvollkornmehl", r"whole ?wheat flour|weizenvollkornmehl"),
+    ("MEHL-004", "Roggenmehl", r"rye flour|farine de seigle|roggen(vollkorn)?mehl"),
+    ("MEHL-005", "Reismehl", r"rice flour|farine de riz|reis(vollkorn)?mehl"),
     ("MEHL-025", "Maismehl", r"corn ?meal|farine de ma[iï]s|maize flour|polenta|maismehl"),
-    ("MEHL-001", "Weizenmehl", r"wheat flour|farine de bl[ée]|all.purpose flour|weizenmehl|harina de trigo|\bfarine\b|\bflour\b|\bmehl\b|\bm[aą]ka\b"),
+    (None, "Sojamehl", r"soy(a|bean)? ?flour|farine de soja|harina de soja|sojamehl"),
+    ("LEGUM-002", "Erbsenmehl", r"(?<!chick )(?<!chick-)\bpea flour|farine de pois(?! chiche)|harina de guisante|\berbsenmehl"),
+    (None, "Maniokmehl", r"(cassav[ae]|manioc) flour|farine de manioc|harina de (yuca|mandioca)|maniokmehl"),
+    (None, "Glutenfreie / weizenfreie Mehlmischung", r"(wheat|gluten)[- ]free (all.purpose |plain |white )?flour|farine sans (gluten|bl[ée])|(gluten|weizen)freies mehl"),
+    ("MEHL-001", "Weizenmehl", r"wheat flour|farine de bl[ée]|all.purpose flour|weizenmehl|harina de trigo"),
     ("MEHL-027", "Hartweizengrieß", r"semolina|semoule|grie(ß|ss)"),
     ("FASER-014", "Weizenkleie", r"wheat bran|son de bl[ée]|weizenkleie"),
     ("FASER-013", "Weizenkeime", r"wheat germ|germe de bl[ée]|weizenkeim"),
@@ -71,7 +76,8 @@ ROH = [
     ("MEHL-047", "Reis", r"\brice\b|\briz\b|\breis\b|basmati|\barroz\b|\bryż\b"),
     (None, "Weizen (Korn)", r"\bwheat\b|\bbl[ée] (tendre|dur)\b|\bweizen\b"),
     ("LEGUM-005", "Linsen", r"lentil|lentille|\blinsen"),
-    ("PROT-011", "Kichererbsen", r"chickpea|pois chiche|kichererb|garbanzo"),
+    ("PROT-011", "Kichererbsen", r"chick[ -]?pea|pois chiche|kichererb|garbanzo"),
+    ("MEHL-088", "Sorghum", r"sorghum|sorgho|mohrenhirse"),
     (None, "Bohnen, getrocknet", r"mung ?bean|dried beans|haricots secs|kidney beans|white beans"),
     (None, "Sojabohnen", r"soy ?beans?|soja en grains?|sojabohn"),
     ("MILCH-003", "Milchpulver", r"milk powder|powdered milk|lait en poudre|poudre de lait|milchpulver|whey powder|lactos[ée]rum en poudre|molkenpulver|skimmed milk powder"),
@@ -98,6 +104,7 @@ ROH = [
     ("GETRAENK-002", "Tee", r"\bthé\b|\bth[ée] (vert|noir|blanc|en vrac)|\btea\b|\btee\b|matcha|\bherbata\b|rooibos"),
     ("NEM-004", "Algen", r"spirulin|chlorell|\bnori\b|seaweed|algue|\balgen\b|wakame|kombu"),
     ("SALZ-001", "Salz", r"\bsel\b(?! de)|\bsalt\b|\bsalz\b"),
+    (None, "Mehl, Art nicht erkannt", r"\bfarine\b|\bflour\b|\bmehl\b|\bm[aą]ka\b"),  # immer zuletzt: lieber offen als falsch
 ]
 ROH = [(i, n, re.compile(rx, re.I)) for i, n, rx in ROH]
 
@@ -146,6 +153,10 @@ FRISCH = re.compile(
     r"mangue|mango|ananas|pineapple|melon|past[èe]que|kiwi|figue fra|herbes fra|fresh herbs|sprouts|germes|pousses",
     re.I)
 
+# Sudan ist auch ein Land: Farbstoff (Sudan I bis IV, Sudanrot) nur mit Nummer oder Farbwort, nie das Wort allein (24.12.2026)
+SUDAN = (r"(?<!from )(?<!aus )(?<!south )\bso?udan[ -]?\(?(?:[1-4]\b|i{1,3}\b|iv\b|red\b|rot\b|rouge\b|orange\b|black\b|dyes?\b|farbstoff)|"
+         r"\b(?:dyes?|colorants?|farbstoffe?|rouge) so?udan\b")
+
 # Rückrufgrund → grund (Reihenfolge: speziell vor allgemein)
 GRUND = [
     ("krankheitserreger", r"listeri|salmonell|e\.? ?coli|\bstec\b|ehec|botul|clostrid|norovir|hepatit|bacillus cereus|campylob|cronobacter|"
@@ -162,7 +173,7 @@ GRUND = [
                      r"kunststoff|stone|pierre|caillou|insect|insecte|{foreign bodies}|bone|\bos\b|feather|plume"),
     ("gesundheitsschaedlich", r"unsafe|toxic|toxique|gesundheitssch|unapproved|unauthori[sz]ed|non autoris|nicht zugelassen|ashwagandha|"
                               r"\bcbd\b|\bthc\b|cannabi|sildenafil|tadalafil|m[ée]dicament|drug|{novel food}|{food additives and flavourings}|"
-                              r"{adulteration|colou?r|colorant|farbstoff|sudan"),
+                              r"{adulteration|colou?r|colorant|farbstoff|" + SUDAN),
     ("kennzeichnung", r"label|[ée]tiquet|kennzeich|\bdlc\b|\bddm\b|best before|use by|date limite|misbrand|{labelling"),
     ("qualitaet", r"quality|qualit[ée]|organoleptic|organoleptique|{poor or insufficient controls}|{composition}|spoil|alt[ée]r|"
                   r"gonfl|swollen|leak|fuite|{packaging"),
@@ -197,7 +208,7 @@ STOFF = [
     ("Schimmel", r"moisissure|mould|mold\b|schimmel"), ("Pestizidrückstände", r"pesticid|chlorpyrif|r[ée]sidus? de"),
     ("Tierarzneimittel", r"veterinary|v[ée]t[ée]rinaire|antibiot"), ("Sulfite (nicht deklariert)", r"sulph?it|sulfit|so2\b"),
     ("Glas", r"glass|verre|\bglas\b"), ("Metall", r"metal|m[ée]tal"), ("Kunststoff", r"plastic|plastique|kunststoff"),
-    ("Steine", r"stone|pierre|caillou"), ("Insekten", r"insect"), ("Nicht zugelassener Farbstoff", r"sudan|unauthori[sz]ed colou?r|colorant non"),
+    ("Steine", r"stone|pierre|caillou"), ("Insekten", r"insect"), ("Nicht zugelassener Farbstoff", SUDAN + r"|unauthori[sz]ed colou?r|colorant non"),
 ]
 STOFF_EU = {"Ochratoxin A": r"ochratoks", "Aflatoxine": r"aflatoks", "Blausäure": r"cianh|cyjan", "Schimmel": r"pleś|moho\b",
             "Pestizidrückstände": r"pestycyd|plaguicid|bestrijdingsmiddel|chlorpiryf|tetrametr", "Glas": r"vidrio|cristal|szkł",
