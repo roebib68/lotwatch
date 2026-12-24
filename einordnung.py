@@ -25,6 +25,7 @@ ROH = [
     ("SAAT-017", "Erdnüsse", r"arachide|cacahu[èe]te|peanut|erdnuss|groundnut"),
     ("SAAT-018", "Cashewnüsse", r"cajou|cashew"),
     ("NUSS-004", "Pistazien", r"pistach|pistaz"),
+    (None, "Chufa (Tigernuss)", r"\btiger ?nuts?\b|erdmandel|\bchufas?\b"),  # Erdmandel: Knolle, keine Nuss; Name ohne „mandel“ und „nüsse“, sonst löst sie im Rohstoff-Alarm fremde Abos aus
     ("NUSS-001", "Mandeln", r"amande|almond|mandel|almendra"),
     ("NUSS-002", "Haselnüsse", r"noisette|hazelnut|haselnu|hazelnoot|f[ıi]nd[ıi]k"),
     (None, "Paranüsse", r"noix du br[ée]sil|brazil ?nut|paranu"),
@@ -34,7 +35,7 @@ ROH = [
     ("SAAT-016", "Kokosraspel", r"desiccated coconut|coconut (flakes|chips)|noix de coco r[âa]p|kokos"),
     ("KAKAO-002", "Kakaopulver", r"cacao en poudre|cocoa powder|kakaopulver|poudre de cacao"),
     ("KAKAO-001", "Kakao", r"\bcacao\b|cocoa (beans?|mass|liquor|nibs?)|f[èe]ves de cacao|kakaobohn"),
-    ("AROMA-026", "Chili", r"piment|chil[il]|cayenne|chilli|pul biber"),
+    ("AROMA-026", "Chili", r"piment|\bchil+i(?!n)|cayenne|pul biber"),
     ("AROMA-031", "Paprikapulver", r"paprika"),
     ("AROMA-032", "Pfeffer", r"poivre|black pepper|white pepper|pepper (powder|ground|whole)|ground pepper|pfeffer|pimienta"),
     ("AROMA-030", "Kurkuma", r"curcuma|turmeric|kurkuma"),
@@ -90,7 +91,7 @@ ROH = [
     ("OEL-002", "Sonnenblumenöl", r"huile de tournesol|sunflower oil|sonnenblumenöl"),
     ("OEL-001", "Rapsöl", r"colza|rapeseed|canola|rapsöl"),
     ("OEL-004", "Palmöl", r"palm oil|huile de palme|palmöl|palm kernel"),
-    ("OEL-009", "Pflanzenöl", r"\bhuile\b|\boil\b|speiseöl|pflanzenöl|\baceite\b"),
+    ("OEL-009", "Pflanzenöl", r"\bhuile\b(?! min[ée]rale)|(?<!mineral )\boil\b|speiseöl|pflanzenöl|\baceite\b"),
     ("TRIEB-003", "Hefe", r"\blevure\b|\byeast\b|\bhefe\b"),
     ("ZUS-002", "Guarkernmehl", r"\bguar"),
     ("ZUS-003", "Johannisbrotkernmehl", r"caroube|carob|locust bean|johannisbrot"),
@@ -157,23 +158,33 @@ FRISCH = re.compile(
 SUDAN = (r"(?<!from )(?<!aus )(?<!south )\bso?udan[ -]?\(?(?:[1-4]\b|i{1,3}\b|iv\b|red\b|rot\b|rouge\b|orange\b|black\b|dyes?\b|farbstoff)|"
          r"\b(?:dyes?|colorants?|farbstoffe?|rouge) so?udan\b")
 
+# Ganze Wörter statt Teilwörter (24.12.2026):
+# Metall = Fund von Metallteilen, nicht die Befundgruppe {metals}, Schwermetalle, das Pestizid Metalaxyl oder ein Aluminiumgehalt
+METALL = (r"(?<!\{)(?<!heavy )(?<!traces )(?<!zware )\b(?:metals?|metal ?pieces?|m[ée]tal(?:lique)?s?|m[ée]taux(?! lourds)|metallic|metall(?:teil|stück|splitter|isch)?\w{0,3}(?! pesanti)|"
+          r"metalow\w+|metalen|metaal\w*)\b|alumini\w* (?:particle|piece|fragment|shaving)|(?:part[ií]culas?|fragmentos?|trozos?) de alumini")
+SCHWERMETALL = r"heavy metal|m[ée]taux lourds|traces m[ée]talliques|metalli pesanti|zware metalen|schwermetall|metale ciężkie|alumini?um (?:high|too high|migration)"
+STEIN = r"\bstones?\b|\bpierres?\b|\bcaillou"  # nicht Livingstone, Blackstone
+CYAN = r"cyan(?:id|hyd|ic\b|ique|ur(?!ic)|og)"  # Blausäure, nicht Cyantraniliprole
+MOSH = r"\bmosh\b|\bmoah\b"  # nicht die Marke Mushmoshi
+TIERARZNEI = r"veterinary (?:drug|medic|residue|product|substance)|residues? of veter|m[ée]dicaments? v[ée]t[ée]rinaire|antibiot"  # nicht veterinary control/certificate
+
 # Rückrufgrund → grund (Reihenfolge: speziell vor allgemein)
 GRUND = [
     ("krankheitserreger", r"listeri|salmonell|e\.? ?coli|\bstec\b|ehec|botul|clostrid|norovir|hepatit|bacillus cereus|campylob|cronobacter|"
                           r"vibrio|yersin|staphyloc|shigell|pathogen|path[oo]g[eè]ne|parasit|anisakis|{pathogenic micro-organisms}|{biological contaminants}"),
     ("kontaminant", r"aflatox|ochratox|mycotox|mykotox|patulin|zearalenon|deoxynival|fumonis|ergot|mutterkorn|alcalo|alkaloid|tropane|"
                     r"pyrrolizid|dioxin|\bpcb|pfas|benzo|pak\b|pah\b|\blead\b|plomb|\bblei\b|cadmium|mercur|arsen|nickel|chlorate|perchlorat|"
-                    r"histamin|acrylamid|3-mcpd|glycidyl|ethylen|[ée]thyl[èe]ne|2-chloro|cyan|blausäure|hydrocyan|solanin|glycoalcalo|glykoalkalo|"
-                    r"mineral oil|huile min[ée]rale|mosh|moah|toxin|{mycotoxins}|{natural toxins|{metals}|{environmental pollutants}|"
+                    r"histamin|acrylamid|3-mcpd|glycidyl|ethylen|[ée]thyl[èe]ne|2-chloro|blausäure|solanin|glycoalcalo|glykoalkalo|" + CYAN + "|" + MOSH + "|" + SCHWERMETALL + "|"
+                    r"mineral oil|huile min[ée]rale|toxin|{mycotoxins}|{natural toxins|{metals}|{environmental pollutants}|"
                     r"{industrial contaminants}|{process contaminants}|reinigungsmittel|d[ée]tergent|cleaning agent|moisissure|mould|mold\b|schimmel"),
-    ("rueckstand", r"pesticid|residue|r[ée]sidu|r[üu]ckstand|chlorpyrif|veterinary|v[ée]t[ée]rinaire|antibiot|{pesticide residues}|"
+    ("rueckstand", r"pesticid|residue|r[ée]sidu|r[üu]ckstand|chlorpyrif|metalaxyl|cyantraniliprole|" + TIERARZNEI + r"|{pesticide residues}|"
                    r"{residues of veterinary"),
     ("allergen", r"allerg|undeclared|non d[ée]clar|not declared|nicht deklar|absence (de mention|d.[ée]tiquetage)|{allergens}"),
-    ("fremdkoerper", r"foreign (body|bodies|matter|material)|corps [ée]tranger|fremdk|glass|verre|\bglas\b|metal|m[ée]tal|plastic|plastique|"
-                     r"kunststoff|stone|pierre|caillou|insect|insecte|{foreign bodies}|bone|\bos\b|feather|plume"),
+    ("fremdkoerper", r"foreign (body|bodies|matter|material)|corps [ée]tranger|fremdk|glass|verre|\bglas\b|plastic|plastique|" + METALL + "|" + STEIN + "|"
+                     r"kunststoff|insect|insecte|{foreign bodies}|\bbones?\b|\bos\b|feather|plume"),
     ("gesundheitsschaedlich", r"unsafe|toxic|toxique|gesundheitssch|unapproved|unauthori[sz]ed|non autoris|nicht zugelassen|ashwagandha|"
                               r"\bcbd\b|\bthc\b|cannabi|sildenafil|tadalafil|m[ée]dicament|drug|{novel food}|{food additives and flavourings}|"
-                              r"{adulteration|colou?r|colorant|farbstoff|" + SUDAN),
+                              r"{adulteration|(?<!abnormal )colou?r|colorant|farbstoff|" + SUDAN),
     ("kennzeichnung", r"label|[ée]tiquet|kennzeich|\bdlc\b|\bddm\b|best before|use by|date limite|misbrand|{labelling"),
     ("qualitaet", r"quality|qualit[ée]|organoleptic|organoleptique|{poor or insufficient controls}|{composition}|spoil|alt[ée]r|"
                   r"gonfl|swollen|leak|fuite|{packaging"),
@@ -184,7 +195,7 @@ GRUND_EU = {
     "kontaminant": r"cereul|ochratoks|aflatoks|mykotoks|mikotoks|toksyn|akryl|acrilam|pleś|moho\b|cianh|cyjan|nikotyn|rtęć|ołów|kadm",
     "rueckstand": r"pestycyd|plaguicid|bestrijdingsmiddel|pozostałoś|chlorpiryf|tetrametr|óxido de etileno",
     "allergen": r"alerg|no declarad|niezadeklarowan|niet (op het etiket|vermeld)|niet in het nederlands .{0,40}allerg|alergenu|allergenen",
-    "fremdkoerper": r"vidrio|cristal|cuerpos? extra|fragmentos? de|plástico|alumini|astillas|madera|molde|metaal|szkł|plastik|"
+    "fremdkoerper": r"vidrio|cristal|cuerpos? extra|fragmentos? de|plástico|astillas|madera|molde|szkł|plastik|"
                     r"vreemde (voorwerpen|deeltjes|stoffen)|stukjes|rubber|larv|\bowad|insecto|kunststof|kamień|piedra|ciała obce",
     "gesundheitsschaedlich": r"melaton|sibutram|psychoaktyw|medicinal product|not permitted|niet toegestaan|no autorizad|niedozwolon|"
                              r"unregistered|niet geregistreerd|asfixia|choking|verstikk|zadław|elevado contenido",
@@ -202,17 +213,17 @@ STOFF = [
     ("Aflatoxine", r"aflatox"), ("Ochratoxin A", r"ochratox"), ("Patulin", r"patulin"), ("Mutterkorn-Alkaloide", r"ergot"),
     ("Deoxynivalenol", r"deoxynival|\bdon\b"), ("Zearalenon", r"zearalenon"), ("Pyrrolizidinalkaloide", r"pyrrolizid"),
     ("Tropanalkaloide", r"tropane|atropin|scopolamin"), ("Ethylenoxid", r"ethylen|[ée]thyl[èe]ne|2-chloro"),
-    ("Blausäure", r"cyan|blausäure"), ("Dioxine", r"dioxin"), ("PCB", r"\bpcb"), ("Blei", r"\blead\b|plomb|\bblei\b"),
+    ("Blausäure", CYAN + r"|blausäure"), ("Dioxine", r"dioxin"), ("PCB", r"\bpcb"), ("Blei", r"\blead\b|plomb|\bblei\b"),
     ("Cadmium", r"cadmium"), ("Quecksilber", r"mercur"), ("Arsen", r"arsen"), ("Chlorat", r"chlorate"), ("Histamin", r"histamin"),
-    ("Glycidylester", r"glycidyl"), ("Mineralöl", r"mineral oil|huile min[ée]rale|mosh|moah"), ("Solanin", r"solanin|glyco?alcalo|glykoalkalo"),
-    ("Schimmel", r"moisissure|mould|mold\b|schimmel"), ("Pestizidrückstände", r"pesticid|chlorpyrif|r[ée]sidus? de"),
-    ("Tierarzneimittel", r"veterinary|v[ée]t[ée]rinaire|antibiot"), ("Sulfite (nicht deklariert)", r"sulph?it|sulfit|so2\b"),
-    ("Glas", r"glass|verre|\bglas\b"), ("Metall", r"metal|m[ée]tal"), ("Kunststoff", r"plastic|plastique|kunststoff"),
-    ("Steine", r"stone|pierre|caillou"), ("Insekten", r"insect"), ("Nicht zugelassener Farbstoff", SUDAN + r"|unauthori[sz]ed colou?r|colorant non"),
+    ("Glycidylester", r"glycidyl"), ("Mineralöl", r"mineral oil|huile min[ée]rale|" + MOSH), ("Solanin", r"solanin|glyco?alcalo|glykoalkalo"),
+    ("Schimmel", r"moisissure|mould|mold\b|schimmel"), ("Pestizidrückstände", r"pesticid|chlorpyrif|metalaxyl|cyantraniliprole|r[ée]sidus? de"),
+    ("Tierarzneimittel", TIERARZNEI), ("Sulfite (nicht deklariert)", r"sulph?it|sulfit|so2\b"),
+    ("Glas", r"glass|verre|\bglas\b"), ("Metall", METALL), ("Kunststoff", r"plastic|plastique|kunststoff"),
+    ("Steine", STEIN), ("Insekten", r"insect"), ("Nicht zugelassener Farbstoff", SUDAN + r"|unauthori[sz]ed colou?r|colorant non"),
 ]
 STOFF_EU = {"Ochratoxin A": r"ochratoks", "Aflatoxine": r"aflatoks", "Blausäure": r"cianh|cyjan", "Schimmel": r"pleś|moho\b",
             "Pestizidrückstände": r"pestycyd|plaguicid|bestrijdingsmiddel|chlorpiryf|tetrametr", "Glas": r"vidrio|cristal|szkł",
-            "Metall": r"metaal|alumini", "Kunststoff": r"plástico|plastik|kunststof\b", "Insekten": r"larv|\bowad|insecto", "Pyrrolizidinalkaloide": r"pirolizyd",
+            "Kunststoff": r"plástico|plastik|kunststof\b", "Insekten": r"larv|\bowad|insecto", "Pyrrolizidinalkaloide": r"pirolizyd",
             "Ethylenoxid": r"óxido de etileno|tlenek etylenu"}
 STOFF = [(n, rx + "|" + STOFF_EU[n] if n in STOFF_EU else rx) for n, rx in STOFF]
 STOFF += [("Acrylamid", r"acrylamid|akryl|acrilam"), ("Cereulid (Bacillus cereus)", r"cereul"), ("Melatonin", r"melaton"),
@@ -262,9 +273,12 @@ for _i, _n, _rx in ROH:
         KURZNAME[_i] = _n
 
 
+MIT_MEHL = re.compile(r"(?<=\w )(?:coated |dusted )?with (?:[\w-]+ ){0,2}flour\b")  # „dried figs with rice flour“: die Feige zählt
+
+
 def rohstoff_finden(text, laenge=90):
     """Gibt (Datenbank-ID, kurzer deutscher Name) zurück; der lange Datenbankname steht über die ID auf alatik.de."""
-    kopf = (text or "").lower()[:laenge]
+    kopf = MIT_MEHL.sub("", (text or "").lower())[:laenge]
     for i, n, rx in ROH:
         if rx.search(kopf):
             return i, n

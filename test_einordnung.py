@@ -1,4 +1,4 @@
-"""Test für einordnung.py: Sudan (Land oder Farbstoff) und Mehl (nach Rohstoff). Stand 24.12.2026.
+"""Test für einordnung.py: Sudan (Land oder Farbstoff), Mehl (nach Rohstoff), ganze Wörter statt Teilwörter. Stand 24.12.2026.
 Aufruf: python test_einordnung.py   (ohne Netz, nur Standardbibliothek)
 """
 import unittest
@@ -70,6 +70,57 @@ class Mehl(unittest.TestCase):
         for i, name, _ in e.ROH:
             if i:
                 self.assertIn(i, e.DB, name)
+
+
+class GanzeWoerter(unittest.TestCase):
+    def pruefe(self, produkt, text, **soll):
+        with self.subTest(text):
+            m = ordne(produkt, text)
+            self.assertEqual({k: m[k] for k in soll}, soll)
+
+    def test_chili(self):
+        self.pruefe("chicken breast", "Salmonella in chilled chicken breast from Poland", ursache_rohstoff="")
+        self.pruefe("sauce", "Aflatoxins in chilli from India", ursache_rohstoff="Chili")
+        for p in ("chilli powder", "Chilipulver", "chillies", "piment moulu", "chilipepper"):
+            self.assertEqual(e.rohstoff_finden(p)[1], "Chili", p)
+        self.assertEqual(e.rohstoff_finden("verschillende producten"), (None, ""))
+
+    def test_metall(self):
+        self.pruefe("Avocado", "Cadmium in Avocado from Colombia – cadmium - {metals}", grund="kontaminant", erreger_stoff="Cadmium")
+        self.pruefe("beans", "Metalaxyl in beans – metalaxyl - {pesticide residues}", grund="rueckstand", erreger_stoff="Pestizidrückstände")
+        self.pruefe("charcoal", "Heavy metal contamination in activated charcoal", grund="kontaminant", erreger_stoff="")
+        self.pruefe("matcha powder", "High aluminium content in matcha – aluminium high content - {composition}", grund="kontaminant", erreger_stoff="")
+        for x in ("Metal pieces in bread", "metallic foreign bodies in flour", "présence de métal", "corps étranger métallique", "metaaldeeltjes",
+                  "kleine metalen deeltjes", "partículas de aluminio en azúcar", "metalpieces in cake", "possible metal fragments – metal - {foreign bodies}"):
+            self.pruefe("bread", x, grund="fremdkoerper", erreger_stoff="Metall")
+
+    def test_tierarznei(self):
+        self.pruefe("Biscuits", "Consignment biscuits skipped veterinary controls in Border Control Post", grund="sonstiges", erreger_stoff="")
+        for x in ("residues of veterinary drugs in honey", "nitrofuran - {residues of veterinary medicinal products}", "résidu de médicament vétérinaire", "Antibiotic in raw milk"):
+            self.assertIn("Tierarzneimittel", ordne("honey", x)["erreger_stoff"], x)
+            self.assertEqual(ordne("honey", x)["grund"], "rueckstand", x)
+
+    def test_mineraloel(self):
+        self.pruefe("waffles", "MOAH in waffles – mineral oil aromatic hydrocarbons (MOAH)", grund="kontaminant", erreger_stoff="Mineralöl", ursache_rohstoff="")
+        self.pruefe("sauce", "Glycidyl esters in vegetable oil", ursache_rohstoff="Pflanzenöl")
+        self.pruefe("Enoki Mushroom", "Listeria – Mushmoshi brand Enoki Mushroom", erreger_stoff="Listeria monocytogenes")
+        self.pruefe("rice", "MOSH/MOAH in rice", erreger_stoff="Mineralöl")
+
+    def test_knochen_steine(self):
+        self.pruefe("pork neck", "Sensory changes in boneless pork neck – abnormal colour - {organoleptic aspects}", grund="qualitaet")
+        self.pruefe("chicken", "bone fragments in chicken", grund="fremdkoerper")
+        self.pruefe("pork", "Salmonella Livingstone in pork", erreger_stoff="Salmonellen")
+        self.pruefe("lentils", "stones in lentils", grund="fremdkoerper", erreger_stoff="Steine")
+
+    def test_blausaeure(self):
+        self.pruefe("fruit", "cyantraniliprole in passion fruit – cyantraniliprole - {pesticide residues}", grund="rueckstand", erreger_stoff="Pestizidrückstände")
+        for x in ("High level of hydrogen cyanide", "hydrocyanic acid in linseed", "acide cyanhydrique", "cyanogenic glycosides", "ácido cianhídrico"):
+            self.pruefe("linseed", x, grund="kontaminant", erreger_stoff="Blausäure")
+
+    def test_feigen_mit_mehl_und_erdmandel(self):
+        self.assertEqual(e.rohstoff_finden("Dried figs with rice flour")[1], "Trockenfrüchte")
+        self.assertEqual(e.rohstoff_finden("organic tiger nut flour")[1], "Chufa (Tigernuss)")
+        self.assertEqual(e.rohstoff_finden("almond flour")[1], "Mandeln")
 
 
 if __name__ == "__main__":
