@@ -4,6 +4,14 @@
 
 ➡️ **Ansehen: [lotwatch.de](https://lotwatch.de)**
 
+## 🌍 Neu: die Rückruf-Weltkarte
+
+[![Weltkarte mit den Herkunftsländern gemeldeter Lebensmittel](docs/weltkarte.png)](https://lotwatch.de/weltkarte.html)
+
+**[Karte öffnen](https://lotwatch.de/weltkarte.html):** 9.941 amtliche Meldungen (04.12.2025 bis 29.12.2026) im Zeitraffer. Woher stammt die Ware, wer hat gemeldet, was war der Grund? Jedes Land lässt sich antippen, jede Meldung führt zum Original. Viele Meldungen heißen nicht schlechte Ware, und ein leeres Land ist kein sicheres Land.
+
+*English: a world map of food recalls and alerts by country of origin and reporting country, with a time lapse. The map is in German.*
+
 ![Startseite von LotWatch mit Filtern und Liste der Meldungen](docs/lotwatch.png)
 
 | | |
