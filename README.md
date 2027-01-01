@@ -16,7 +16,7 @@
 
 | | |
 |---|---|
-| Meldungen | 9.823 (Veröffentlichung 04.12.2025 bis 22.12.2026, gezählt am 23.12.2026) |
+| Meldungen | 10.023 (Veröffentlichung 04.12.2025 bis 31.12.2026, gezählt am 01.01.2027) |
 | Quellen | 9 amtliche Stellen: EU (RASFF), Frankreich, USA, Kanada, Großbritannien, Irland, Niederlande, Spanien, Polen |
 | Aktualität | jeden Tag automatisch über GitHub Actions |
 | Technik | Python, nur Standardbibliothek, Daten als CSV |
@@ -25,7 +25,7 @@
 
 Ein Projekt von Robert Rößler, Lebensmitteltechnologe, [Alatik](https://alatik.de). Mehr davon: [GitHub-Profil](https://github.com/roebib68).
 
-**Auch von mir: [QUINTO](https://zackto.de/quinto/)** findet Fehler in Spezifikationen, Lieferanten-Datenblättern und Etiketten, bevor gedruckt wird. Geprüft werden Zutaten, alle 14 Allergengruppen, Nährwerte, Vitamine, Pflichtangaben und Werbeaussagen, dazu Berichte, KI-Texte und Lebensläufe. Bis zu zehn Etiketten sind kostenlos.
+**Auch von mir: [QUINTO](https://zackto.de/de/)** findet Fehler in Spezifikationen, Lieferanten-Datenblättern und Etiketten, bevor gedruckt wird. Geprüft werden Zutaten, alle 14 Allergengruppen, Nährwerte, Vitamine, Pflichtangaben und Werbeaussagen, dazu Berichte, KI-Texte und Lebensläufe. Bis zu drei Etiketten sind kostenlos. Zum Selbstprüfen: [Typische Fehler auf Etiketten](https://github.com/roebib68/etikettenfehler).
 
 **In English:** LotWatch collects food recalls and alerts from nine official sources every day and links them to the ingredient concerned. See [lotwatch.de](https://lotwatch.de). Details below in German and English.
 
